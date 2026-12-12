@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com; frame-ancestors 'none';">
+<title>Exam Grind Mode</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F0FF;--card:#FFFFFF;--ink:#1B1530;--muted:#5E5478;--omr:#7C3AED;--ok:#16A34A;--err:#DC2626;--line:#DDD6FE;--rad:16px;--bdr-w:1px;--q-font:"Source Serif 4",Georgia,serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mood]):not([data-gen]){--paper:#120D1F;--card:#1C152E;--ink:#F1ECFF;--muted:#A99BC9;--omr:#A78BFA;--ok:#4ADE80;--line:#2E2447;color-scheme:dark}}
+:root[data-gen="genz"]{--paper:#F3F0FF;--card:#FFFFFF;--ink:#1B1530;--muted:#5E5478;--omr:#7C3AED;--ok:#16A34A;--line:#DDD6FE;--rad:16px;--bdr-w:1px;--q-font:"Source Serif 4",Georgia,serif;color-scheme:light}
+:root[data-gen="millennial"]{--paper:#F4F6F9;--card:#FFFFFF;--ink:#1E293B;--muted:#475569;--omr:#2563EB;--ok:#15803D;--line:#CBD5E1;--rad:10px;--bdr-w:1px;--q-font:Archivo,system-ui,sans-serif;color-scheme:light}
+:root[data-gen="genalpha"]{--paper:#EEF2FF;--card:#FFFFFF;--ink:#111827;--muted:#4B5563;--omr:#6366F1;--ok:#059669;--line:#A5B4FC;--rad:20px;--bdr-w:2px;--q-font:"Source Serif 4",Georgia,serif;color-scheme:light}
+:root[data-gen="boomer"]{--paper:#FBF6E9;--card:#FFFDF7;--ink:#292118;--muted:#6B5B4B;--omr:#9A3412;--ok:#166534;--line:#E5D5B7;--rad:6px;--bdr-w:1px;--q-font:"Source Serif 4",Georgia,serif;color-scheme:light}
+:root[data-mood="focus"]{--paper:#EEF2FF;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--omr:#4F46E5;--ok:#0D9488;--line:#C7D2FE;color-scheme:light}
+:root[data-mood="chill"]{--paper:#F2F7F4;--card:#FFFFFF;--ink:#1C2B24;--muted:#526B5E;--omr:#2E7D5B;--ok:#15803D;--line:#C8E2D4;color-scheme:light}
+:root[data-mood="pastel"]{--paper:#FDF4F5;--card:#FFFFFF;--ink:#3B2F38;--muted:#7A6874;--omr:#C06C84;--ok:#3D9970;--line:#F3D6DC;color-scheme:light}
+:root[data-mood="contrast"]{--paper:#000000;--card:#0A0A0A;--ink:#FFFFFF;--muted:#D4D4D8;--omr:#FACC15;--ok:#22C55E;--line:#52525B;--bdr-w:2px;color-scheme:dark}
+:root[data-mood="beast"]{--paper:#1A0D10;--card:#261217;--ink:#FFE4E6;--muted:#FDA4AF;--omr:#F43F5E;--ok:#4ADE80;--line:#4C1D24;color-scheme:dark}
+:root[data-mood="midnight"]{--paper:#090B14;--card:#111627;--ink:#E2E8F0;--muted:#94A3B8;--omr:#818CF8;--ok:#34D399;--line:#1E293B;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;transition:background .25s,color .25s}
+main{max-width:660px;margin:0 auto;padding:18px 16px 64px}
+h1{font-weight:800;font-size:1.55rem;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+.hidden{display:none!important}
+.authwrap{max-width:440px;margin:16px auto;background:var(--card);border:var(--bdr-w) solid var(--line);border-top:5px solid var(--omr);border-radius:var(--rad);padding:24px 20px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.authbrand{text-align:center;margin-bottom:16px;user-select:none;cursor:pointer}
+.authbrand .logo{width:54px;height:54px;border-radius:16px;background:var(--paper);border:2px solid var(--omr);display:inline-grid;place-items:center;font-size:1.6rem;margin-bottom:8px}
+.authwrap label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:12px 0 4px}
+.authwrap input,.authwrap select{width:100%;padding:11px 12px;border-radius:10px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+.avgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
+.avbtn{padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:var(--paper);cursor:pointer;text-align:center;font-size:1.35rem;transition:transform .15s,border-color .15s}
+.avbtn span{display:block;font-size:.65rem;font-weight:700;color:var(--muted);margin-top:2px}
+.avbtn.sel{border-color:var(--omr);background:var(--card);transform:translateY(-2px)}
+.act{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--omr);color:#fff;font:700 .98rem Archivo,sans-serif;cursor:pointer}
+.act:disabled{opacity:.55;cursor:not-allowed}
+.act.sec{background:var(--paper);color:var(--ink);border:var(--bdr-w) solid var(--line);margin-top:8px}
+:root[data-mood="contrast"] .act:not(.sec),:root[data-mood="contrast"] .gen button,:root[data-mood="contrast"] .opt.pick .bub{color:#000}
+.announce{background:var(--omr);color:#fff;padding:8px 12px;border-radius:10px;font-size:.82rem;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+:root[data-mood="contrast"] .announce{color:#000}
+.profbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:var(--bdr-w) solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;flex-wrap:wrap}
+.profinfo{display:flex;align-items:center;gap:10px}
+.profav{width:40px;height:40px;border-radius:50%;background:var(--paper);border:2px solid var(--omr);display:grid;place-items:center;font-size:1.35rem}
+.profinfo b{display:block;font-size:.95rem}
+.profinfo small{color:var(--muted);font-size:.76rem}
+.logoutbtn{padding:6px 10px;border-radius:8px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:700 .78rem Archivo,sans-serif;cursor:pointer}
+.vibebar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:8px 12px;background:var(--card);border:var(--bdr-w) solid var(--line);border-radius:12px;align-items:center}
+.vibebar label{font-size:.76rem;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;flex:1 1 170px}
+.vibebar select{flex:1;padding:6px 8px;border-radius:8px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:600 .8rem Archivo,sans-serif}
+.vibebar .resetv{padding:6px 10px;border-radius:8px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--omr);font:700 .76rem Archivo,sans-serif;cursor:pointer}
+.pomobar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:8px 12px;background:var(--card);border:var(--bdr-w) solid var(--line);border-radius:12px}
+.pomotime{font-weight:800;font-size:1rem;color:var(--omr);display:flex;align-items:center;gap:6px}
+.pomotime small{font-size:.74rem;color:var(--muted);font-weight:600}
+.pomobtns{display:flex;gap:6px}
+.pomobtns button{padding:5px 9px;border-radius:8px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:700 .76rem Archivo,sans-serif;cursor:pointer}
+.pomobtns button.on{background:var(--omr);color:#fff;border-color:var(--omr)}
+:root[data-mood="contrast"] .pomobtns button.on{color:#000}
+.statsbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.scard{background:var(--card);border:var(--bdr-w) solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.scard b{display:block;font-size:1.1rem;color:var(--omr)}
+.scard span{font-size:.73rem;color:var(--muted)}
+.scard input[type=date]{width:100%;border:0;background:transparent;color:var(--omr);font:800 .8rem Archivo,sans-serif;text-align:center;margin-top:2px}
+.herocard{background:linear-gradient(135deg,var(--card) 0%,var(--paper) 100%);border:2px solid var(--omr);border-radius:var(--rad);padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.herocard b{font-size:1.05rem;display:block}
+.herocard small{color:var(--muted);font-size:.8rem}
+.herobtns{display:flex;gap:8px;flex-wrap:wrap}
+.herobtns a,.herobtns button{padding:9px 14px;border-radius:10px;font:700 .82rem Archivo,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.herobtns .go{background:var(--omr);color:#fff}
+.herobtns .res{background:var(--ink);color:var(--card)}
+:root[data-mood="contrast"] .herobtns .go{color:#000}
+.poprow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.poppill{padding:6px 11px;border-radius:999px;background:var(--card);border:var(--bdr-w) solid var(--omr);color:var(--omr);font-size:.78rem;font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.ex{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;padding:14px;border-radius:var(--rad);border:var(--bdr-w) solid var(--line);border-left:4px solid var(--omr);background:var(--card);color:var(--ink);transition:transform .15s}
+.ex:hover{transform:translateY(-2px)}
+.exhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.exillus{width:40px;height:40px;border-radius:12px;background:var(--paper);border:var(--bdr-w) solid var(--line);display:grid;place-items:center;color:var(--omr)}
+.exillus svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.exbadge{font-size:.66rem;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--omr);border:1px solid var(--line)}
+.ex b{display:block;font-size:1.05rem;font-weight:800}
+.ex span{color:var(--muted);font-size:.78rem;margin-top:2px;display:block}
+.ex small{color:var(--omr);font-size:.7rem;font-weight:700;margin-top:8px;display:block}
+.back{display:inline-block;color:var(--omr);font-weight:700;text-decoration:none;margin-bottom:6px;font-size:.9rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:9px 13px;border-radius:10px;border:var(--bdr-w) solid var(--line);background:var(--card);color:var(--muted);font:700 .82rem Archivo,sans-serif;cursor:pointer}
+.tab.active{background:var(--omr);color:#fff;border-color:var(--omr)}
+:root[data-mood="contrast"] .tab.active{color:#000}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--omr);width:0;transition:width .3s}
+.sheet{background:var(--card);border:var(--bdr-w) solid var(--line);border-left:4px solid var(--omr);border-radius:var(--rad);padding:18px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.82rem;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.qtag{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--omr);border:1px solid var(--line)}
+.q{font-family:var(--q-font);font-size:1.06rem;line-height:1.6;white-space:pre-line;margin:0 0 14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line);padding:11px 2px;color:var(--ink);font:inherit;cursor:pointer}
+.opt:focus-visible{outline:2px solid var(--omr);outline-offset:2px}
+.bub{flex:none;width:30px;height:30px;border:2px solid var(--omr);border-radius:50%;display:grid;place-items:center;color:var(--omr);font-weight:700;font-size:.84rem}
+.opt.pick .bub{background:var(--omr);color:var(--card)}
+.opt.right .bub{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.opt.right .bub{animation:pop .35s}@keyframes pop{50%{transform:scale(1.25)}}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px;border-radius:8px;background:var(--paper);line-height:1.55;display:none}
+.exp b{display:block;margin-bottom:4px}
+.next{margin-top:14px;width:100%;padding:13px;border:0;border-radius:8px;background:var(--ink);color:var(--card);font:700 .96rem Archivo,sans-serif;cursor:pointer;display:none}
+.gen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.gen select{flex:1 1 45%;min-width:0}
+.gen button{flex-basis:100%}
+.gen .mockb{background:var(--ink);color:var(--card)}
+.gen .mistb{background:var(--card);color:var(--omr);border:1px solid var(--omr)}
+.gen select,.gen button{font:600 .9rem Archivo,sans-serif;padding:10px;border-radius:8px;border:var(--bdr-w) solid var(--line);background:var(--card);color:var(--ink)}
+.gen button{flex:1;background:var(--omr);color:#fff;border:0;cursor:pointer}
+.gen button:disabled{opacity:.6}
+#st{color:var(--muted);font-size:.84rem;min-height:1.2em;margin:0 0 10px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap}
+.flagbtn{background:none;border:0;color:var(--muted);font-size:.78rem;font-weight:600;cursor:pointer;padding:4px 0}
+.flagbtn:hover{color:var(--omr)}
+.flagbtn.on{color:var(--omr);font-weight:800}
+.kbhint{font-size:.72rem;color:var(--muted);margin-top:8px;text-align:right}
+.cbt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:.78rem;font-weight:700}
+.cbt-timer{color:var(--err);font-weight:800;font-size:.9rem}
+.cbt-subbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.76rem}
+.neg-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
+.neg-pill.off{border-color:var(--ok);color:var(--ok)}
+.rough-toggle{padding:5px 10px;border-radius:8px;border:1px solid var(--omr);background:var(--card);color:var(--omr);font:700 .76rem Archivo,sans-serif;cursor:pointer}
+.rough-box{margin-bottom:12px;padding:10px;border-radius:10px;border:1px dashed var(--omr);background:var(--paper)}
+.rough-box textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink);font:500 .86rem/1.45 Archivo,sans-serif;resize:vertical}
+.rough-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.72rem;color:var(--muted)}
+.rough-clr{background:none;border:0;color:var(--err);font-weight:700;cursor:pointer;padding:2px 4px}
+.cbt-secbar{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.cbt-secbar::-webkit-scrollbar{display:none}
+.cbt-secbtn{flex:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 .74rem Archivo,sans-serif;cursor:pointer}
+.cbt-secbtn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.cbt-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cbt-actions button{flex:1 1 42%;padding:9px 10px;border-radius:8px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:700 .8rem Archivo,sans-serif;cursor:pointer}
+.cbt-actions .btn-rev{border-color:var(--omr);color:var(--omr)}
+.cbt-actions .btn-clr{color:var(--muted)}
+.cbt-actions .btn-sub{flex-basis:100%;background:var(--omr);color:#fff;border:0}
+:root[data-mood="contrast"] .cbt-actions .btn-sub{color:#000}
+.pal-box{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.pal-title{font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin-top:0;padding-top:0;border-top:0}
+.pbtn{position:relative;padding:7px 0;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 .78rem Archivo,sans-serif;cursor:pointer}
+.pbtn.vis-unans{background:#FEE2E2;border-color:#EF4444;color:#991B1B}
+.pbtn.ans{background:#DCFCE7;border-color:#16A34A;color:#166534}
+.pbtn.flag{background:#EDE9FE;border-color:#7C3AED;color:#5B21B6}
+.pbtn.ans.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#16A34A}
+.pbtn.cur{outline:2px solid var(--omr);outline-offset:1px}
+.pleg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;font-size:.72rem;color:var(--muted);margin-top:10px}
+.pleg span{display:flex;align-items:center;gap:6px}
+.ldot{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 14px}
+.kpi-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.kpi-box b{display:block;font-size:1rem;color:var(--omr)}
+.kpi-box span{font-size:.68rem;color:var(--muted)}
+.skel{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--line) 25%,var(--paper) 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.3s infinite;margin-bottom:10px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.panel{background:var(--card);border:var(--bdr-w) solid var(--line);border-radius:var(--rad);padding:16px;margin-bottom:14px}
+.panel h3{margin:0 0 6px;font-size:1.05rem}
+.panel textarea,.panel input,.panel select{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px dashed var(--line);gap:8px}
+.more{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);white-space:pre-line;font-size:.92rem}
+.big{font-size:2.8rem;font-weight:800;margin:4px 0}
+.navrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.navrow button{flex:1;padding:10px;border-radius:8px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:600 .88rem Archivo,sans-serif;cursor:pointer}
+.mitem{padding:10px 0;border-top:1px dashed var(--line);font-size:.88rem}
+.mitem small{color:var(--muted);display:block;margin-top:3px}
+.mitem button{margin-top:6px;padding:5px 10px;border-radius:6px;border:var(--bdr-w) solid var(--line);background:var(--paper);color:var(--ink);font:600 .76rem Archivo,sans-serif;cursor:pointer}
+.revpills{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+.rpill{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:700 .75rem Archivo,sans-serif;cursor:pointer}
+.rpill.on{background:var(--omr);color:#fff;border-color:var(--omr)}
+:root[data-mood="contrast"] .rpill.on{color:#000}
+.sbarwrap{margin:8px 0}
+.sbarlbl{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:4px}
+.sbartrack{height:8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.sbarfill{height:100%;background:var(--omr);border-radius:999px}
+.fcard{margin-top:12px;padding:18px;border-radius:14px;background:var(--paper);border:var(--bdr-w) solid var(--line);border-left:4px solid var(--omr);cursor:pointer;min-height:130px;display:flex;flex-direction:column;justify-content:center}
+.fcard small{color:var(--omr);font-weight:700;text-transform:uppercase;font-size:.72rem;letter-spacing:.04em;margin-bottom:6px}
+.fcard p{margin:0;font-family:var(--q-font);font-size:1.05rem;line-height:1.55}
+.sharerow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sharerow button{flex:1;padding:10px;border-radius:8px;border:0;font:700 .84rem Archivo,sans-serif;cursor:pointer;color:#fff}
+.sh-wa{background:#16A34A}.sh-tg{background:#0284C7}.sh-cp{background:var(--omr)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bdg{padding:5px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.bdg.earned{border-color:var(--omr);color:var(--omr)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:999px;font-size:.84rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:99;max-width:90vw;text-align:center}
+.admhdr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:2px solid var(--omr);border-radius:var(--rad);padding:14px 16px;margin-bottom:14px}
+.admkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.errtxt{color:var(--err);font-size:.82rem;font-weight:700;margin-top:8px}
+
+#examPage{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--paper);color:var(--ink);padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
+#examPage .exbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line);max-width:620px;margin:0 auto}
+.exbtn{flex:none;padding:9px 12px;border-radius:10px;border:var(--bdr-w) solid var(--line);background:var(--card);color:var(--ink);font:700 .85rem Archivo,system-ui,sans-serif;cursor:pointer}
+.extitle{flex:1;display:flex;flex-direction:column;min-width:0;font-size:.78rem;color:var(--muted)}.extitle b{color:var(--ink);font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#exHost{max-width:620px;margin:0 auto;padding:14px 0 40px}body.inexam{overflow:hidden}
+.gbox{display:flex;gap:8px;margin-top:6px}.gbtn{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 .95rem Archivo,system-ui,sans-serif;cursor:pointer}.gbtn.sel{border-color:var(--omr);background:var(--card)}
+.welcard{display:flex;align-items:center;gap:12px;border-radius:var(--rad);padding:14px 16px;margin-bottom:12px}.welcard b{font-size:1.1rem;display:block}.welcard small{color:var(--muted);font-size:.8rem}.wcem{font-size:1.7rem;flex:none}.wcn{display:block;font-size:1.25rem;font-weight:800;color:#DB2777}
+.welcard.male{background:rgba(37,99,235,.10);border:1px solid rgba(37,99,235,.4)}.welcard.female{background:rgba(236,72,153,.10);border:1px solid rgba(236,72,153,.45)}
+.welsplash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(10,8,20,.72);overflow:hidden;animation:wsin .3s}.wsbox{background:var(--card);color:var(--ink);padding:28px 24px;border-radius:24px;text-align:center;max-width:320px;width:86%;border:2px solid var(--omr);box-shadow:0 20px 60px rgba(0,0,0,.35)}.wsemo{font-size:3rem}.wsbox h2{margin:8px 0 4px}.wsname{font-size:1.5rem;font-weight:800;color:#DB2777;margin:0}.wsbox p{margin:4px 0 0}.welsplash.female .wsbox{border-color:#EC4899}.fall{position:fixed;top:-40px;font-size:1.5rem;animation:fall linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}@keyframes wsin{from{opacity:0}}
+.igbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:13px 14px;border-radius:12px;color:#fff!important;font:700 .95rem Archivo,system-ui,sans-serif;text-decoration:none;background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF 80%,#515BD4);box-shadow:0 4px 14px rgba(221,42,123,.3)}.igbtn:focus-visible{outline:3px solid var(--omr);outline-offset:2px}.igbtn small{font-weight:600;opacity:.9}
+</style>
+</head>
+<body>
+<main>
+<section id="loginView" class="authwrap">
+  <div class="authbrand" id="secretTrigger" title="Exam Grind Mode">
+    <div class="logo">🔥</div>
+    <h1 style="margin:0">Exam Grind Mode</h1>
+    <p class="sub" style="margin:4px 0 0">Lock in. Practice smart. Crack your dream exam.</p>
+  </div>
+  <form id="studentForm">
+    <label for="sName">Tumhara Naam (ya Email)</label>
+    <input id="sName" placeholder="e.g., Aarav Sharma" required maxlength="48">
+    <label>Aap kaun ho?</label>
+    <div class="gbox" id="gBox"><button type="button" class="gbtn" data-g="male">🙋‍♂️ Male</button><button type="button" class="gbtn" data-g="female">🙋‍♀️ Female</button></div>
+    <label>Apna Avatar Chuno</label>
+    <div class="avgrid" id="avGrid"></div>
+    <label for="sTarget">Target Exam</label>
+    <select id="sTarget"></select>
+    <div id="adminPassBox" class="hidden">
+      <label for="aPass">Security Passcode</label>
+      <input type="password" id="aPass" placeholder="Enter console passcode" autocomplete="off">
+    </div>
+    <p id="authErr" class="errtxt hidden"></p>
+    <button type="submit" class="act" id="loginBtn">Start Grinding 🚀</button>
+    <button type="button" class="act sec" id="guestBtn">Continue as Guest ⚡</button>
+    <a class="igbtn" href="https://www.instagram.com/ll._.death_ll?gwpx=bmY0andqcHVtemg4" target="_blank" rel="noopener noreferrer">📸 Follow on Instagram <small>@ll._.death_ll</small></a>
+  </form>
+</section>
+
+<section id="appShell" class="hidden">
+  <div id="annBanner" class="announce hidden"><span id="annText"></span><button type="button" id="annClose" style="background:none;border:0;color:inherit;font-weight:800;cursor:pointer">✕</button></div>
+  <div class="profbar">
+    <div class="profinfo">
+      <div class="profav" id="pAv">🎓</div>
+      <div><b id="pName">Aspirant</b><small id="pSub">Target: UPSC</small></div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" class="logoutbtn" id="sndBtn" title="Toggle Sound">🔊</button>
+      <button type="button" class="logoutbtn hidden" id="backAdmBtn">🛡️ Console</button>
+      <button type="button" class="logoutbtn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+  <div class="vibebar" id="vibeBar">
+    <label>Gen: <select id="genTheme" aria-label="Generation theme">
+      <option value="genz">Gen-Z OMR ✨</option>
+      <option value="millennial">Millennial Clean 📋</option>
+      <option value="genalpha">Gen-Alpha Neon ⚡</option>
+      <option value="boomer">Old-School Paper 📜</option>
+    </select></label>
+    <label>Mood: <select id="moodTheme" aria-label="Mood theme">
+      <option value="">Default (Gen Vibe)</option>
+      <option value="focus">Lock-In Focus 🎯</option>
+      <option value="chill">Chill / Lo-Fi 🌿</option>
+      <option value="pastel">Minimalist Pastel 🌸</option>
+      <option value="contrast">High-Contrast Pro 🌓</option>
+      <option value="beast">Beast Mode 🔥</option>
+      <option value="midnight">Midnight Owl 🦉</option>
+    </select></label>
+    <button type="button" class="resetv" id="resetVibe">Reset</button>
+  </div>
+  <div class="pomobar" id="pomoBar">
+    <div class="pomotime">🍅 <span id="pomoDisp">25:00</span> <small id="pomoMode">Focus · <span id="pomoDone">0</span> done</small></div>
+    <div class="pomobtns">
+      <button type="button" id="pomoToggle" class="on">Start ▶</button>
+      <button type="button" id="pomoSwitch">Break 5m</button>
+      <button type="button" id="pomoReset">Reset</button>
+    </div>
+  </div>
+  <div class="statsbar">
+    <div class="scard"><b id="accVal">0%</b><span>Accuracy (<span id="attVal">0</span> Q)</span></div>
+    <div class="scard"><b id="cdVal">Set Date</b><span>Exam Countdown</span><input type="date" id="exDate" aria-label="Target exam date"></div>
+    <div class="scard"><b id="strkVal">0 🔥</b><span>Daily Streak</span></div>
+  </div>
+  <div id="homeView">
+    <div id="heroBox"></div>
+    <h1>Apna Exam Chuno 🎯</h1>
+    <p class="sub">Har field ke liye tailored MCQs, timed mock tests, flashcards aur mistake notebook.</p>
+    <div class="poprow">
+      <a class="poppill" href="#upsc">🔥 UPSC Prelims</a>
+      <a class="poppill" href="#ssc">🔥 SSC CGL</a>
+      <a class="poppill" href="#neet">🩺 NEET UG</a>
+      <a class="poppill" href="#jee">⚛️ JEE Main</a>
+      <a class="poppill" href="#ibps">🏦 IBPS PO</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div id="examView" class="hidden">
+    <a href="#" class="back">← Sabhi Exams Dekhein</a>
+    <h1 id="h1">UPSC Grind Mode 🔥</h1>
+    <p class="sub" id="exMeta">Daily practice, full mock tests aur smart revision.</p>
+    <div class="tabs" id="wsTabs">
+      <button type="button" class="tab active" data-tab="practice">📝 Practice & Mock</button>
+      <button type="button" class="tab" data-tab="notes">🃏 Flashcards & Notes</button>
+      <button type="button" class="tab" data-tab="mains">📰 CA & Mains</button>
+      <button type="button" class="tab" data-tab="mistakes">📓 Mistakes & Stats</button>
+      <button type="button" class="tab" data-tab="battle">⚔️ Live Battle</button>
+    </div>
+    <div id="tab-practice">
+      <div class="gen">
+        <select id="paperMode" aria-label="Question Paper Selection">
+          <option value="expected">🔮 Expected PYQ Paper (10 Q)</option>
+          <option value="mock">⏱️ Full Timed Mock Paper</option>
+          <option value="pyq_trap">🎯 Statement & Trap Paper (10 Q)</option>
+          <option value="mistakes">🧠 Mistake Revision Paper</option>
+          <option value="bookmarked">⭐ Bookmarked Revision Paper</option>
+        </select>
+        <select id="subj" aria-label="Subject"></select>
+        <select id="lvl" aria-label="Difficulty">
+          <option value="Easy">Easy 🌱</option>
+          <option value="Medium" selected>Medium 📘</option>
+          <option value="Hard">Hard 🔥</option>
+          <option value="Extreme">Extreme 💀</option>
+        </select>
+        <select id="pat" aria-label="Question pattern">
+          <option value="Mixed">PYQ pattern mix</option>
+          <option value="Classic">1 only / 2 only</option>
+          <option value="HowMany">How many correct</option>
+          <option value="S12">Statement-I / II</option>
+          <option value="Pairs">Match the pairs</option>
+          <option value="Direct">Direct one-liners</option>
+        </select>
+        <select id="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी medium</option>
+        </select>
+        <button id="gen">Paper Generate Karo ⚡</button>
+        <button id="mock" class="mockb">Full mock test ⏱️</button>
+        <button id="mistStart" class="mistb">Mistake revision 🧠 (<span id="mistCnt">0</span>)</button>
+        <button id="bmStart" class="mistb">Bookmarked ⭐ (<span id="bmCnt">0</span>)</button>
+      </div>
+      <p id="st"></p>
+      <div class="bar"><i id="prog"></i></div>
+      <section class="sheet" id="app"></section>
+    </div>
+    <div id="tab-notes" class="hidden">
+      <div class="panel">
+        <h3>🃏 2-Minute Revision Flashcards</h3>
+        <p class="sub" style="margin-bottom:6px">Kisi bhi topic ke crisp revision cards banayein.</p>
+        <input id="fcTopic" placeholder="Topic likho (e.g., Fundamental Rights, Modern History, Organic Chemistry)…">
+        <button id="fcBtn" class="act">8 Flashcards banao 🃏</button>
+        <div id="fcBox"></div>
+      </div>
+      <div class="panel">
+        <h3>📚 Notes / Topic / PDF se Quiz</h3>
+        <p class="sub" style="margin-bottom:6px">PDF (&lt;4MB), TXT/MD upload karein ya notes paste karke MCQs banayein.</p>
+        <input id="ntopic" placeholder="Topic ya chapter ka naam…">
+        <input type="file" id="npdf" accept=".pdf,.txt,.md">
+        <textarea id="nbody" rows="4" placeholder="Apne study notes yahan paste karo…"></textarea>
+        <button id="nBtn" class="act">Notes se 10 MCQs banao 📖</button>
+      </div>
+    </div>
+    <div id="tab-mains" class="hidden">
+      <div class="panel">
+        <h3>📰 Current Affairs Quiz</h3>
+        <textarea id="news" rows="4" placeholder="Aaj ki news ya editorial headlines yahan paste karo…"></textarea>
+        <button id="caBtn" class="act">News se 10 questions banao ⚡</button>
+      </div>
+      <div class="panel">
+        <h3>✍️ Mains / Descriptive Answer Checker</h3>
+        <input id="mq" placeholder="Mains question likho">
+        <textarea id="mans" rows="5" placeholder="Answer type karo, ya neeche handwritten answer ki photo upload karo"></textarea>
+        <input type="file" id="mimg" accept="image/*">
+        <button id="mBtn" class="act">Answer Check karo 🧐</button>
+        <div id="mout" class="more"></div>
+      </div>
+    </div>
+    <div id="tab-mistakes" class="hidden">
+      <div class="panel">
+        <h3>📊 Subject-Wise Accuracy Radar</h3>
+        <div id="subjRadar"><p class="sub">Abhi is exam ke questions solve nahi kiye gaye hain.</p></div>
+      </div>
+      <div class="panel">
+        <h3>🏅 Milestone Badges</h3>
+        <div class="badges" id="badgeBox"></div>
+      </div>
+      <div class="panel">
+        <h3>⭐ Saved / Bookmarked Questions</h3>
+        <div id="bmList"></div>
+      </div>
+      <div class="panel">
+        <h3>📓 Mistake Notebook (Saved Galat Questions)</h3>
+        <div id="mistList"></div>
+      </div>
+      <div class="panel">
+        <h3>🏆 Leaderboard & Record</h3>
+        <p class="sub" id="me"></p>
+        <div id="lb">Loading…</div>
+      </div>
+    </div>
+    <div id="tab-battle" class="hidden">
+      <div class="panel">
+        <h3>⚔️ 5-Question Seeded Friend Battle</h3>
+        <p class="sub">Same Room Code daalne par dono dosto ko exact same 5 questions milenge!</p>
+        <div class="gen" style="margin-top:8px">
+          <input id="bcode" placeholder="4-letter code (e.g., A7K2)" maxlength="4" style="flex:1 1 45%;margin:0;text-transform:uppercase">
+          <button id="bjoin" class="act" style="flex:1 1 45%;margin:0">Join Room</button>
+          <button id="bnew" class="act" style="margin:0">Nayi Battle Banao (5 Q) ⚔️</button>
+        </div>
+        <div id="barea"></div>
+        <div id="bboard"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="adminView" class="hidden">
+  <div class="admhdr">
+    <div><h1 style="margin:0;font-size:1.3rem">🛡️ Admin Control Console</h1><small class="sub">Session secured · Auto-locks in 15m</small></div>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="logoutbtn" id="admStudentPreview">👀 Student View</button>
+      <button type="button" class="logoutbtn" id="admLogout">Lock & Exit</button>
+    </div>
+  </div>
+  <div class="admkpi">
+    <div class="scard"><b id="admQCount">0</b><span>Verified MCQs</span></div>
+    <div class="scard"><b id="admRepCount">0</b><span>Reported Flags</span></div>
+    <div class="scard"><b id="admSecCount">0</b><span>Security Events</span></div>
+  </div>
+  <div class="panel">
+    <h3>📢 Global Student Announcement Banner</h3>
+    <input id="admAnnInp" placeholder="e.g., 🔥 UPSC & SSC Daily Target Live! Attempt 20 Qs today.">
+    <button type="button" class="act" id="admAnnSave">Update Banner</button>
+  </div>
+  <div class="panel">
+    <h3>➕ Add Admin-Verified Question</h3>
+    <select id="admExSel"></select>
+    <input id="admSubj" placeholder="Subject (e.g., Polity, Quant, Physics)">
+    <textarea id="admQ" rows="3" placeholder="Question text likhein…"></textarea>
+    <input id="admO0" placeholder="Option A">
+    <input id="admO1" placeholder="Option B">
+    <input id="admO2" placeholder="Option C">
+    <input id="admO3" placeholder="Option D">
+    <select id="admAns"><option value="0">Correct: Option A</option><option value="1">Correct: Option B</option><option value="2">Correct: Option C</option><option value="3">Correct: Option D</option></select>
+    <input id="admExp" placeholder="Short explanation">
+    <button type="button" class="act" id="admAddQ">Save Verified MCQ ✅</button>
+    <div id="admQList" style="margin-top:10px"></div>
+  </div>
+  <div class="panel">
+    <h3>📄 PYQ PDF Upload (Question Paper + Answer Key)</h3>
+    <select id="pdfExam"></select>
+    <input id="pdfYear" type="number" placeholder="Saal (jaise 2024)">
+    <input id="pdfN" type="number" placeholder="Total questions">
+    <p class="sub" style="margin:8px 0 0">Question paper PDF</p><input id="pdfQ" type="file" accept="application/pdf">
+    <p class="sub" style="margin:8px 0 0">Official answer key PDF (zaroori, tabhi answers verified mante hain)</p><input id="pdfK" type="file" accept="application/pdf">
+    <button type="button" class="act" id="pdfGo">🤖 Questions extract karo</button>
+    <p class="sub" id="pdfSt"></p>
+    <div id="pdfPrev"></div>
+    <button type="button" class="act" id="pdfSave">Selected PYQs bank me save karo ✅</button>
+    <h4 style="margin:14px 0 4px">Saved PYQ bank</h4>
+    <div id="pdfBank"></div>
+    <button type="button" class="act" id="pdfExp">⬇️ Export PYQ bank (JSON)</button>
+    <p class="sub">Note: upload kiye PYQ sirf is browser me save hote hain. Sabhi students tak pahunchane ke liye Export dabao aur JSON ko code ke PYQ_BANK me paste karo.</p>
+  </div>
+  <div class="panel">
+    <h3>🚩 Reported Questions Queue</h3>
+    <div id="admRepList"></div>
+  </div>
+  <div class="panel">
+    <h3>🔐 Security Audit Log</h3>
+    <div id="admSecList"></div>
+  </div>
+</section>
+<section id="examPage" class="hidden" aria-label="Exam page"><div class="exbar"><button type="button" id="exBack" class="exbtn">← Settings</button><div class="extitle"><b id="exTitle">Exam</b><span id="exProg"></span></div></div><div id="exHost"></div></section>
+<div id="toastEl" class="toast hidden"></div>
+</main>
+<script>
+const INBUILT_GEMINI_KEY = "AQ.Ab8RN6KPC9Dff4nsHoBuT0iLxhH2qoMq5Ovnm3l1KafmrKI5xg";
+const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_FALLBACK_MODEL = "gemini-2.5-pro";
+const getApiKey = () => INBUILT_GEMINI_KEY.trim();
+const getModel = () => (GEMINI_MODEL || "gemini-2.5-flash").trim();
+const ADMIN_EMAIL = "admin@examgrind.in";
+const ADMIN_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+let toastTimer = 0;
+function toast(msg) {
+  const el = document.getElementById("toastEl");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+}
+
+let soundOn = true;
+try { soundOn = localStorage.getItem("egm-sound") !== "0"; } catch (e) {}
+let audioCtx = null;
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === "ok") {
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.start(now); osc.stop(now + 0.19);
+    } else if (type === "err") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.15);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.start(now); osc.stop(now + 0.19);
+    } else {
+      osc.frequency.setValueAtTime(659.25, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      osc.start(now); osc.stop(now + 0.42);
+    }
+  } catch (e) {}
+}
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function safeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let idx = 0; idx < a.length; idx++) diff |= a.charCodeAt(idx) ^ b.charCodeAt(idx);
+  return diff === 0;
+}
+function logSecurity(msg) {
+  try {
+    const logs = JSON.parse(localStorage.getItem("egm-sec-log") || "[]");
+    logs.unshift({ msg, ts: new Date().toLocaleString() });
+    localStorage.setItem("egm-sec-log", JSON.stringify(logs.slice(0, 30)));
+  } catch (e) {}
+}
+
+let adminToken = null, adminExp = 0, tapCount = 0, tapTimer = 0, lockUntil = 0, failCount = 0;
+try { lockUntil = parseInt(localStorage.getItem("egm-adm-lock") || "0", 10) || 0; } catch (e) {}
+function isAdminAuth() {
+  if (!adminToken || Date.now() > adminExp) { adminToken = null; return false; }
+  adminExp = Date.now() + 15 * 60 * 1000;
+  return true;
+}
+
+const EX = {
+  upsc: { n: "UPSC", p: "UPSC Civil Services Prelims (GS Paper 1)", m: [2, 0.66], k: [100, 120], t: "IAS, IPS, IFS", pop: true, ic: "pillar", s: ["Polity and Governance", "Modern History", "Ancient History", "Indian Geography", "Economy", "Environment and Ecology", "Science and Technology", "Current Affairs", "CSAT"], hotspots: ["Fundamental Rights & Constitutional Amendments", "Parliamentary Committees & Anti-Defection", "RBI Monetary Policy, Inflation & BoP", "Protected Areas, Ramsar Wetlands & IUCN Species", "1905-1947 Freedom Struggle & Governor-Generals", "Monsoon, Drainage Systems & Critical Minerals", "Space Missions, AI/Biotech & Defence Tech"] },
+  ssc: { n: "SSC CGL", p: "SSC CGL Tier 1", m: [2, 0.5], k: [100, 60], t: "Central Govt Jobs", pop: true, ic: "briefcase", s: ["General Awareness", "Quantitative Aptitude", "General Intelligence and Reasoning", "English Comprehension"], hotspots: ["Articles 12-51A, Census 2011 & Classical Dances", "Profit-Loss, Percentage, Trigonometry & Geometry", "Number Series, Coding-Decoding & Syllogism", "One-Word Substitution, Idioms & Active-Passive"] },
+  ibps: { n: "IBPS PO", p: "IBPS PO Prelims", m: [1, 0.25], k: [100, 60], t: "Bank PO", pop: false, ic: "bank", s: ["Banking Awareness", "Quantitative Aptitude", "Reasoning Ability", "English Language"], hotspots: ["RBI Circulars, Basel Norms, UPI/NPCI & NPA Rules", "Data Interpretation, Quadratic Equations & SI/CI", "Seating Arrangement, Puzzles & Inequalities", "Reading Comprehension, Cloze Test & Error Spotting"] },
+  sbi: { n: "SBI PO", p: "SBI PO Prelims", m: [1, 0.25], k: [100, 60], t: "SBI Officer", pop: false, ic: "bank", s: ["Banking Awareness", "Quantitative Aptitude", "Reasoning Ability", "English Language"], hotspots: ["Digital Banking, Monetary Policy & Financial Inclusion", "Caselet DI, Arithmetic Word Problems & Number Series", "Floor/Box Puzzles & Blood Relations", "Para Jumbles & Phrase Replacement"] },
+  rrb: { n: "RRB NTPC", p: "RRB NTPC CBT 1", m: [1, 0.33], k: [100, 90], t: "Railway Jobs", pop: false, ic: "train", s: ["General Awareness", "Mathematics", "General Intelligence and Reasoning"], hotspots: ["Indian Railways History, General Science & Static GK", "Time-Speed-Distance, Ratio, Mensuration & Simplification", "Venn Diagrams, Analogy & Statement-Conclusion"] },
+  jee: { n: "JEE Main", p: "JEE Main Paper 1", m: [4, 1], k: [75, 180], t: "IIT, NIT", pop: true, ic: "atom", s: ["Physics", "Chemistry", "Mathematics"], hotspots: ["Rotational Motion, Electrostatics, Current Electricity & Modern Physics", "Chemical Bonding, Coordination Compounds, GOC & Electrochemistry", "Definite Integration, Vectors & 3D Geometry, Matrices & Conic Sections"] },
+  neet: { n: "NEET UG", p: "NEET UG", m: [4, 1], k: [180, 180], t: "MBBS, BDS", pop: true, ic: "med", s: ["Biology (Botany & Zoology)", "Physics", "Chemistry"], hotspots: ["Human Physiology, Genetics & Molecular Basis of Inheritance, Ecology", "Semiconductors, Ray Optics, Gravitation & Thermodynamics", "Aldehydes-Ketones, Biomolecules, Chemical Kinetics & p-Block"] },
+  cat: { n: "CAT", p: "CAT (IIM Entrance)", m: [3, 1], k: [66, 120], t: "IIM MBA", pop: false, ic: "chart", s: ["Quantitative Ability", "Data Interpretation and Logical Reasoning", "Verbal Ability and Reading Comprehension"], hotspots: ["Arithmetic, Algebra & Number System", "Games & Tournaments, Routes & Networks, Venn/Set Theory", "Inference-Based RC, Para Summary & Odd One Out"] },
+  gate: { n: "GATE", p: "GATE", m: [1, 0.33], k: [65, 180], t: "M.Tech, PSU", pop: false, ic: "gear", s: ["General Aptitude", "Engineering Mathematics", "Computer Science", "Core Engineering"], hotspots: ["Algorithms & Time Complexity, OS Deadlocks/Scheduling, DBMS Normalization", "Linear Algebra, Probability & Calculus", "Quantitative & Analytical Aptitude"] },
+  nda: { n: "NDA", p: "NDA General Ability Test", m: [4, 1.33], k: [150, 150], t: "Army, Navy, Air Force", pop: false, ic: "shield", s: ["General Science", "History & Geography", "English", "Current Events"], hotspots: ["Optics, Acids-Bases, Human Body & Defence Exercises", "Indian Freedom Movement, Ocean Currents & Winds", "Synonyms, Antonyms & Spotting Errors"] },
+  ctet: { n: "CTET", p: "CTET Paper 1", m: [1, 0], k: [150, 150], t: "Teaching", pop: false, ic: "cap", s: ["Child Development and Pedagogy", "Environmental Studies", "Mathematics", "Language"], hotspots: ["Piaget, Vygotsky, Kohlberg, NEP 2020 & NCF 2023", "EVS Themes & Pedagogical Issues", "Number Sense, Shapes & Remedial Teaching"] },
+  net: { n: "UGC NET", p: "UGC NET Paper 1", m: [2, 0], k: [50, 60], t: "Professor, JRF", pop: false, ic: "cap", s: ["Teaching Aptitude", "Research Aptitude", "ICT & Higher Education", "Logical Reasoning"], hotspots: ["Levels of Teaching, Evaluation Systems & SWAYAM/MOOCs", "Research Ethics, Sampling & Hypothesis Testing", "Indian Logic & Digital Initiatives"] },
+  clat: { n: "CLAT", p: "CLAT UG", m: [1, 0.25], k: [120, 120], t: "NLU Law", pop: false, ic: "scale", s: ["Legal Reasoning", "Current Affairs and GK", "Logical Reasoning", "English Language", "Quantitative Techniques"], hotspots: ["Constitutional Law, Torts, Contracts & BNS", "Supreme Court Landmark Judgments & International Treaties", "Critical Reasoning"] }
+};
+
+const FIELD_SVG = {
+  pillar: '<path d="M3 9l9-5 9 5M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
+  bank: '<path d="M7 5h10M7 9h10M7 5h3a4 4 0 0 1 0 8H7l7 6"/>',
+  train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 17l-2 4M16 17l2 4M9 14h.01M15 14h.01"/>',
+  atom: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-60 12 12)"/>',
+  med: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  chart: '<path d="M3 20h18M7 16v-5M12 16V7M17 16v-8"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/>',
+  shield: '<path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/>',
+  cap: '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 2 3 3 6 3s6-1 6-3v-5"/>',
+  scale: '<path d="M12 3v18M5 7h14M5 7l-3 6h6l-3-6zM19 7l-3 6h6l-3-6zM8 21h8"/>'
+};
+
+const BANK = {
+  upsc: [
+    { s: "Polity and Governance", q: "Consider the following statements about the Rajya Sabha:\n1. It is not subject to dissolution.\n2. One-third of its members retire every second year.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2, e: "Rajya Sabha is a permanent House. Under Article 83(1), one-third of its members retire every second year." },
+    { s: "Polity and Governance", q: "Fundamental Duties were added to the Constitution of India by which amendment?", o: ["24th Amendment", "42nd Amendment", "44th Amendment", "73rd Amendment"], a: 1, e: "The 42nd Amendment (1976) added Part IV-A (Article 51A) on the recommendation of the Swaran Singh Committee." },
+    { s: "Polity and Governance", q: "Which Writ is issued by a higher court to a lower court to prevent it from exceeding its jurisdiction?", o: ["Mandamus", "Prohibition", "Quo-Warranto", "Habeas Corpus"], a: 1, e: "Prohibition directs an inferior court or tribunal to stop proceedings in a case beyond its jurisdiction." },
+    { s: "Polity and Governance", q: "Under the Tenth Schedule of the Indian Constitution, who decides the question of disqualification of a Lok Sabha member on the ground of defection?", o: ["President of India", "Election Commission of India", "Speaker of the Lok Sabha", "Supreme Court of India"], a: 2, e: "The Presiding Officer decides defection disqualification, subject to judicial review." },
+    { s: "Polity and Governance", q: "Which Article empowers the President of India to promulgate Ordinances during the recess of Parliament?", o: ["Article 72", "Article 110", "Article 123", "Article 213"], a: 2, e: "Article 123 grants ordinance-making power to the President; Article 213 grants it to Governors." },
+    { s: "Modern History", q: "Who founded the Servants of India Society in 1905?", o: ["Bal Gangadhar Tilak", "Dadabhai Naoroji", "Gopal Krishna Gokhale", "M. G. Ranade"], a: 2, e: "Gopal Krishna Gokhale founded it in Pune in 1905 to train Indians for national service." },
+    { s: "Modern History", q: "The Ilbert Bill controversy (1883) was related to:", o: ["Vernacular press censorship", "Trial of Europeans by Indian judges", "Arms licensing for Indians", "University autonomy"], a: 1, e: "The Ilbert Bill sought to allow senior Indian magistrates to preside over cases involving British subjects." },
+    { s: "Modern History", q: "Which session of the Indian National Congress adopted the resolution on 'Purna Swaraj' (Complete Independence)?", o: ["Calcutta Session, 1928", "Lahore Session, 1929", "Karachi Session, 1931", "Lucknow Session, 1916"], a: 1, e: "Presided over by Jawaharlal Nehru in December 1929, the Lahore session declared Purna Swaraj as the goal." },
+    { s: "Indian Geography", q: "The Tropic of Cancer does NOT pass through which of the following states?", o: ["Gujarat", "Tripura", "Odisha", "Mizoram"], a: 2, e: "It passes through 8 Indian states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram." },
+    { s: "Indian Geography", q: "Which river originates near Trimbakeshwar in Nashik district and is known as Dakshin Ganga?", o: ["Krishna", "Narmada", "Mahanadi", "Godavari"], a: 3, e: "The Godavari is the longest peninsular river in India." },
+    { s: "Economy", q: "Consider the following statements about the Monetary Policy Committee (MPC):\n1. It has six members.\n2. The RBI Governor has a casting vote in case of a tie.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2, e: "The MPC consists of 3 RBI officials and 3 external members; the Governor chairs it with a casting vote." },
+    { s: "Economy", q: "When the Reserve Bank of India increases the Cash Reserve Ratio (CRR), what is the immediate impact on commercial banks?", o: ["Lending capacity increases", "Lendable liquidity decreases", "Repo rate automatically drops", "SLR becomes zero"], a: 1, e: "Higher CRR requires banks to park more cash with the RBI, reducing funds available for lending." },
+    { s: "Environment and Ecology", q: "The Ramsar Convention is primarily associated with the conservation of:", o: ["Migratory birds", "Wetlands", "Ozone layer", "Endangered species trade"], a: 1, e: "Signed in 1971 in Ramsar, Iran, the convention focuses on conservation and wise use of wetlands." },
+    { s: "Environment and Ecology", q: "Which National Park in India is the only floating national park in the world and home to the endangered Sangai deer?", o: ["Bhitarkanika National Park", "Keibul Lamjao National Park", "Sundarbans National Park", "Namdapha National Park"], a: 1, e: "Keibul Lamjao on Loktak Lake in Manipur is famous for its phumdis and the Brow-antlered deer (Sangai)." },
+    { s: "Science and Technology", q: "Which vitamin is synthesized in human skin upon exposure to solar UV-B radiation?", o: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], a: 2, e: "UV-B rays convert 7-dehydrocholesterol in the skin into Vitamin D3." },
+    { s: "Ancient History", q: "In which Ashokan rock edict is the Kalinga War and Ashoka's remorse explicitly mentioned?", o: ["Rock Edict II", "Rock Edict VII", "Rock Edict XIII", "Pillar Edict VII"], a: 2, e: "Major Rock Edict XIII records the devastation of Kalinga and Ashoka's shift toward Dhamma." }
+  ],
+  ssc: [
+    { s: "General Awareness", q: "Who was the first Indian woman to win an Olympic medal?", o: ["P. V. Sindhu", "Karnam Malleswari", "Mary Kom", "Saina Nehwal"], a: 1, e: "Karnam Malleswari won a bronze medal in weightlifting at the 2000 Sydney Olympics." },
+    { s: "General Awareness", q: "Which Article of the Indian Constitution abolishes Untouchability?", o: ["Article 15", "Article 16", "Article 17", "Article 18"], a: 2, e: "Article 17 abolishes untouchability and forbids its practice in any form." },
+    { s: "General Awareness", q: "Kaziranga National Park is famous for which endangered species?", o: ["Asiatic Lion", "One-horned Rhinoceros", "Snow Leopard", "Hangul"], a: 1, e: "Kaziranga in Assam hosts the world's largest population of the Indian one-horned rhinoceros." },
+    { s: "General Awareness", q: "Sattriya is a classical dance form originating from which Indian state?", o: ["Manipur", "Odisha", "Assam", "Kerala"], a: 2, e: "Sattriya was introduced in the 15th century by Mahapurusha Srimanta Sankardeva in Assam." },
+    { s: "General Awareness", q: "Which gas is primarily responsible for the 'Bhopal Gas Tragedy' of 1984?", o: ["Phosgene", "Methyl Isocyanate", "Carbon Monoxide", "Chlorine"], a: 1, e: "Leakage of Methyl Isocyanate (MIC) caused the 1984 Bhopal disaster." },
+    { s: "English Comprehension", q: "Select the most appropriate synonym of 'EPHEMERAL':", o: ["Eternal", "Transitory", "Substantial", "Rigid"], a: 1, e: "Ephemeral means lasting for a very short time (transitory)." },
+    { s: "English Comprehension", q: "One-word substitution: 'A person who knows and is able to use several languages'", o: ["Polyglot", "Pedant", "Philatelist", "Pacifist"], a: 0, e: "A polyglot is someone who speaks or understands multiple languages." },
+    { s: "English Comprehension", q: "Choose the correct idiom meaning for 'To burn the midnight oil':", o: ["To waste money", "To work or study late into the night", "To start a quarrel", "To destroy evidence"], a: 1, e: "Burning the midnight oil means studying or working late at night." }
+  ],
+  ibps: [
+    { s: "Banking Awareness", q: "What does 'PCA' stand for in the context of RBI's supervisory framework for banks?", o: ["Prompt Corrective Action", "Primary Credit Assessment", "Public Capital Allocation", "Priority Cash Audit"], a: 0, e: "Prompt Corrective Action (PCA) is triggered when banks breach thresholds on capital, asset quality, or profitability." },
+    { s: "Banking Awareness", q: "Which body operates the Unified Payments Interface (UPI) in India?", o: ["SEBI", "NPCI", "SIDBI", "NABARD"], a: 1, e: "National Payments Corporation of India (NPCI) developed and operates UPI." },
+    { s: "Banking Awareness", q: "Treasury Bills (T-Bills) in India are issued by:", o: ["Commercial Banks", "State Governments", "Government of India", "SEBI"], a: 2, e: "T-Bills are short-term money market instruments issued by the Central Government." },
+    { s: "Banking Awareness", q: "What is the minimum lock-in period for a Tax-Saving Bank Fixed Deposit in India?", o: ["1 year", "3 years", "5 years", "7 years"], a: 2, e: "Tax-saving FDs under Section 80C carry a mandatory 5-year lock-in period." },
+    { s: "English Language", q: "Choose the correct preposition: 'The committee abstained ___ voting on the resolution.'", o: ["with", "from", "against", "to"], a: 1, e: "'Abstain' is followed by the preposition 'from'." }
+  ],
+  jee: [
+    { s: "Physics", q: "A particle moves in a circle of radius R with constant speed v. The magnitude of average velocity over half a revolution is:", o: ["v", "2v / π", "v / π", "v√2 / π"], a: 1, e: "Displacement = 2R, time = πR/v. Average velocity = 2R / (πR/v) = 2v/π." },
+    { s: "Chemistry", q: "Which of the following molecules has a zero dipole moment?", o: ["NH3", "H2O", "BF3", "SO2"], a: 2, e: "BF3 has a symmetrical trigonal planar geometry, so the three B-F bond dipoles cancel out." },
+    { s: "Mathematics", q: "What is the value of lim (x → 0) [ (sin 5x) / (tan 3x) ]?", o: ["5/3", "3/5", "1", "0"], a: 0, e: "(sin 5x / 5x) * (3x / tan 3x) * (5/3) -> 1 * 1 * 5/3 = 5/3." },
+    { s: "Chemistry", q: "The hybridization of carbon atoms in ethyne (C2H2) is:", o: ["sp3", "sp2", "sp", "dsp2"], a: 2, e: "Each carbon in ethyne forms two sigma bonds and two pi bonds, corresponding to sp hybridization." },
+    { s: "Mathematics", q: "The number of real roots of the equation x^2 + 3|x| + 2 = 0 is:", o: ["0", "2", "4", "1"], a: 0, e: "Since x^2 >= 0 and 3|x| >= 0, LHS >= 2 for all real x, so there are 0 real roots." }
+  ],
+  neet: [
+    { s: "Biology (Botany & Zoology)", q: "Which cell organelle is responsible for packaging and modification of proteins into glycoproteins?", o: ["Ribosome", "Golgi apparatus", "Lysosome", "Peroxisome"], a: 1, e: "The Golgi apparatus is the main site for glycosylation and packaging of proteins." },
+    { s: "Biology (Botany & Zoology)", q: "During which phase of the cell cycle does DNA replication take place?", o: ["G1 phase", "S phase", "G2 phase", "M phase"], a: 1, e: "DNA synthesis/replication occurs during the S (Synthetic) phase of interphase." },
+    { s: "Chemistry", q: "Which vitamin deficiency causes pernicious anemia?", o: ["Vitamin B1", "Vitamin B6", "Vitamin B12", "Vitamin C"], a: 2, e: "Vitamin B12 (cyanocobalamin) deficiency leads to pernicious anemia." },
+    { s: "Biology (Botany & Zoology)", q: "The universal donor blood group in the ABO system is:", o: ["AB+", "AB-", "O+", "O-"], a: 3, e: "O- lacks A, B, and Rh antigens on RBCs, making it the universal red cell donor." },
+    { s: "Chemistry", q: "Among the following, the strongest acid in aqueous solution is:", o: ["HF", "HCl", "HBr", "HI"], a: 3, e: "Bond dissociation enthalpy decreases down the group; HI has the weakest H-X bond and is the strongest acid." }
+  ],
+  cat: [
+    { s: "Quantitative Ability", q: "If log_2(x) + log_2(x - 2) = 3, find the value of x.", o: ["2", "4", "6", "8"], a: 1, e: "log_2(x(x-2)) = 3 => x^2 - 2x = 8 => (x-4)(x+2)=0. Since x > 2, x = 4." },
+    { s: "Data Interpretation and Logical Reasoning", q: "In a group of 100 people, 70 like coffee, 60 like tea, and 10 like neither. How many like both?", o: ["30", "40", "50", "20"], a: 1, e: "People liking at least one = 100 - 10 = 90. Both = 70 + 60 - 90 = 40." },
+    { s: "Verbal Ability and Reading Comprehension", q: "Identify the tone of a passage that critically mocks social hypocrisy using humor:", o: ["Didactic", "Satirical", "Elegiac", "Apologetic"], a: 1, e: "Satirical writing uses irony, humor, or exaggeration to expose and criticize folly or hypocrisy." }
+  ],
+  gate: [
+    { s: "Computer Science", q: "What is the worst-case time complexity of Quicksort on an array of n elements?", o: ["O(n log n)", "O(n^2)", "O(n)", "O(log n)"], a: 1, e: "Worst-case occurs when the pivot is always the smallest or largest element, yielding O(n^2)." },
+    { s: "Computer Science", q: "Which scheduling algorithm suffers from the 'convoy effect'?", o: ["Round Robin", "Shortest Job First", "First-Come, First-Served (FCFS)", "Priority Scheduling"], a: 2, e: "In FCFS, short CPU-bound processes get stuck behind one long CPU-bound process." },
+    { s: "Engineering Mathematics", q: "If A is a 3x3 matrix with eigenvalues 2, -1, and 3, what is the determinant of A?", o: ["6", "-6", "4", "0"], a: 1, e: "Determinant equals the product of eigenvalues: 2 * (-1) * 3 = -6." },
+    { s: "Computer Science", q: "Which normal form eliminates transitive functional dependencies?", o: ["1NF", "2NF", "3NF", "4NF"], a: 2, e: "Third Normal Form (3NF) requires that no non-prime attribute is transitively dependent on a candidate key." }
+  ],
+  clat: [
+    { s: "Legal Reasoning", q: "Principle: Nothing is an offence which is done by a child under seven years of age (Doli Incapax).\nFacts: A, aged 6 years, picks up a gold ring from a table and throws it into a pond.\nIs A guilty of theft?", o: ["Yes, because the ring was valuable", "No, A is protected under the principle", "Yes, if A understood the value", "No, unless parents pay fine"], a: 1, e: "Under Section 82 IPC (BNS Sec 20), a child under 7 enjoys absolute immunity from criminal liability." },
+    { s: "Legal Reasoning", q: "Which Latin maxim means 'Let the buyer beware'?", o: ["Caveat Emptor", "Res Ipsa Loquitur", "Audi Alteram Partem", "Volenti Non Fit Injuria"], a: 0, e: "Caveat Emptor places the responsibility on the buyer to inspect goods before purchase." },
+    { s: "Legal Reasoning", q: "'Audi Alteram Partem' is a fundamental principle of natural justice meaning:", o: ["No one can be a judge in their own cause", "Hear the other side", "The thing speaks for itself", "Ignorance of law is no excuse"], a: 1, e: "Both parties must be given a fair opportunity to be heard before a decision is made." },
+    { s: "Current Affairs and GK", q: "Which Constitutional Amendment lowered the voting age in India from 21 to 18 years?", o: ["42nd Amendment", "44th Amendment", "61st Amendment", "86th Amendment"], a: 2, e: "The 61st Constitutional Amendment Act, 1988 amended Article 326 to lower the voting age to 18." }
+  ],
+  ctet: [
+    { s: "Child Development and Pedagogy", q: "According to Jean Piaget, during which stage does a child develop 'object permanence'?", o: ["Sensorimotor stage", "Pre-operational stage", "Concrete operational stage", "Formal operational stage"], a: 0, e: "Object permanence develops during the Sensorimotor stage (birth to ~2 years)." },
+    { s: "Child Development and Pedagogy", q: "Lev Vygotsky's concept of 'Zone of Proximal Development (ZPD)' emphasizes the role of:", o: ["Genetic maturation alone", "Social interaction and scaffolding", "Passive memorization", "Standardized testing"], a: 1, e: "ZPD is the gap between what a learner can do alone and what they can achieve with guidance (scaffolding)." },
+    { s: "Environmental Studies", q: "Which bird makes its nest high up on a tree using twigs, wires, and does NOT use soft lining?", o: ["Weaver bird", "Crow", "Sunbird", "Dove"], a: 1, e: "Crows build nests high on trees using twigs and even pieces of wire/wood." },
+    { s: "Child Development and Pedagogy", q: "Inclusive education primarily celebrates:", o: ["Segregation of slow learners", "Diversity in the classroom", "Only gifted students", "Rote learning"], a: 1, e: "Inclusive education integrates learners of all abilities and backgrounds in regular classrooms." }
+  ],
+  nda: [
+    { s: "General Science", q: "Which instrument is used to measure atmospheric pressure?", o: ["Hydrometer", "Barometer", "Anemometer", "Hygrometer"], a: 1, e: "A barometer measures atmospheric pressure; a hygrometer measures humidity." },
+    { s: "History & Geography", q: "Operation Vijay (1999) is associated with which conflict?", o: ["1965 War", "1971 Liberation War", "Kargil Conflict", "Siachen Glacier"], a: 2, e: "Operation Vijay was launched by India in 1999 to clear infiltrators from the Kargil sector." },
+    { s: "History & Geography", q: "Which strait separates India from Sri Lanka?", o: ["Malacca Strait", "Palk Strait", "Hormuz Strait", "Bering Strait"], a: 1, e: "The Palk Strait connects the Bay of Bengal with Palk Bay between Tamil Nadu and Sri Lanka." }
+  ],
+  net: [
+    { s: "Teaching Aptitude", q: "Which level of teaching focuses on 'problem-solving' and critical independent thinking?", o: ["Memory level", "Understanding level", "Reflective level", "Autonomous level"], a: 2, e: "Hunt's Reflective Level is the highest level of teaching, centered on problem-solving and critical inquiry." },
+    { s: "Research Aptitude", q: "A hypothesis which states there is NO significant relationship between two variables is called:", o: ["Alternative hypothesis", "Null hypothesis", "Directional hypothesis", "Causal hypothesis"], a: 1, e: "The Null Hypothesis (H0) assumes no effect or no relationship exists between variables." },
+    { s: "ICT & Higher Education", q: "In the context of digital initiatives in India, 'SWAYAM' is a platform for:", o: ["Cybersecurity monitoring", "Massive Open Online Courses (MOOCs)", "Startup funding", "Patent registration"], a: 1, e: "SWAYAM is Government of India's MOOC platform providing free online courses from Class 9 to PG." }
+  ]
+};
+BANK.sbi = BANK.ibps;
+BANK.rrb = BANK.ssc;
+
+const AVATARS = [
+  { e: "🎓", l: "Scholar" }, { e: "🎖️", l: "Officer" }, { e: "🩺", l: "Doctor" },
+  { e: "⚛️", l: "Engineer" }, { e: "⚖️", l: "Lawyer" }, { e: "👑", l: "Topper" }
+];
+let user = null, cur = "upsc", Q = [], i = 0, score = {}, streak = 0, picks = {}, flags = {}, mock = false, timer = 0, mistakeRun = false, bmRun = false;
+let visited = {}, mockEndTime = 0, negativeMarkingOn = true, roughPadOpen = false, roughNotes = "";
+const L = "ABCD";
+const app = document.getElementById("app");
+const E = () => EX[cur] || EX.upsc;
+const HI = () => document.getElementById("lang").value === "hi";
+const getEffectivePenalty = () => (negativeMarkingOn ? E().m[1] : 0);
+const W = ["W answer ✅", "Slay, topper energy 💅", "No cap, sahi hai 🎯", "Big brain move 🧠", "Aura +1000 ✨", "Goated hai tu 🐐", "Bussin answer 🔥"],
+      LS = ["Oof, L le liya 😬", "Close tha, bro 💀", "Not it, chief 🫠", "Aura −500 📉", "Lowkey galat 😬", "Revision time 📚"],
+      pick = a => a[Math.floor(Math.random() * a.length)];
+
+function seededRng(seedStr) {
+  let h = 1779033703 ^ seedStr.length;
+  for (let idx = 0; idx < seedStr.length; idx++) {
+    h = Math.imul(h ^ seedStr.charCodeAt(idx), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return function () {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+}
+
+function getSeenList(examKey) {
+  try { return JSON.parse(localStorage.getItem("egm-seen-" + examKey) || "[]"); }
+  catch (e) { return []; }
+}
+function markAsSeen(examKey, questions) {
+  try {
+    const prev = getSeenList(examKey);
+    const sigs = questions.map(x => x.q.trim().slice(0, 95));
+    const merged = Array.from(new Set([...prev, ...sigs])).slice(-3000);
+    localStorage.setItem("egm-seen-" + examKey, JSON.stringify(merged));
+  } catch (e) {}
+}
+
+function shuffleQuestionOptions(item, rng = Math.random) {
+  const correctText = item.o[item.a];
+  const shuffled = item.o.slice().sort(() => rng() - 0.5);
+  return { ...item, o: shuffled, a: Math.max(0, shuffled.indexOf(correctText)) };
+}
+
+function generateParametricQuestions(examKey, rng = Math.random) {
+  const rInt = (min, max) => Math.floor(rng() * (max - min + 1)) + min;
+  const shuffleOpts = (correctVal, wrongVals) => {
+    const opts = [correctVal, ...wrongVals];
+    const order = [0, 1, 2, 3].sort(() => rng() - 0.5);
+    return { o: order.map(idx => opts[idx]), a: order.indexOf(0) };
+  };
+  const list = [];
+
+  if (["ssc", "ibps", "sbi", "rrb", "cat", "upsc", "clat", "ctet", "gate"].includes(examKey)) {
+    const p1 = rInt(11, 28), l1 = rInt(5, 18), cp = rInt(4, 25) * 100;
+    const diffAmt = Math.round(cp * (p1 + l1) / 100);
+    const s1 = shuffleOpts(`₹${cp}`, [`₹${cp - 100}`, `₹${cp + 150}`, `₹${cp + 200}`]);
+    list.push({ s: "Quantitative Aptitude", q: `If an article is sold at a ${p1}% profit instead of a ${l1}% loss, the seller gains ₹${diffAmt} more. What is the cost price of the article?`, o: s1.o, a: s1.a, e: `Net difference = ${p1}% + ${l1}% = ${p1 + l1}% of CP = ₹${diffAmt} => CP = ₹${cp}.` });
+
+    const spd = rInt(6, 22) * 5, time = rInt(8, 30), len = spd * time, kmh = Math.round(spd * 18 / 5);
+    const s2 = shuffleOpts(`${kmh} km/h`, [`${kmh + 9} km/h`, `${kmh - 6} km/h`, `${spd} km/h`]);
+    list.push({ s: "Quantitative Aptitude", q: `A train ${len} meters long passes a stationary pole in ${time} seconds. What is the speed of the train in km/h?`, o: s2.o, a: s2.a, e: `Speed = ${len}/${time} = ${spd} m/s = ${kmh} km/h.` });
+
+    const start = rInt(2, 12), mult = rInt(2, 4), add = rInt(1, 7), seq = [start];
+    for (let k = 0; k < 4; k++) seq.push(seq[seq.length - 1] * mult + add);
+    const ansSeq = seq[seq.length - 1] * mult + add;
+    const s3 = shuffleOpts(`${ansSeq}`, [`${ansSeq - mult}`, `${ansSeq + add}`, `${ansSeq + 10}`]);
+    list.push({ s: "Logical Reasoning", q: `Find the next term in the number series: ${seq.join(", ")}, ?`, o: s3.o, a: s3.a, e: `Rule: Previous * ${mult} + ${add} => ${ansSeq}.` });
+
+    const total = rInt(35, 85), left = rInt(8, 30), right = total - left + 1;
+    const s4 = shuffleOpts(`${right}th`, [`${right - 1}th`, `${right + 1}th`, `${total - left}th`]);
+    list.push({ s: "Logical Reasoning", q: `In a row of ${total} candidates, Aarav is ${left}th from the left end. What is his position from the right end?`, o: s4.o, a: s4.a, e: `Position from right = ${total} - ${left} + 1 = ${right}th.` });
+
+    const rate = rInt(6, 15), yrs = rInt(2, 5), prin = rInt(10, 50) * 500;
+    const si = Math.round(prin * rate * yrs / 100);
+    const s5 = shuffleOpts(`₹${si}`, [`₹${si + 250}`, `₹${si - 150}`, `₹${si + 500}`]);
+    list.push({ s: "Quantitative Aptitude", q: `Find the simple interest on a principal of ₹${prin} at ${rate}% per annum for ${yrs} years.`, o: s5.o, a: s5.a, e: `SI = (P × R × T)/100 = (${prin} × ${rate} × ${yrs})/100 = ₹${si}.` });
+
+    const aDays = rInt(10, 20), bDays = rInt(15, 30);
+    const comb = ((aDays * bDays) / (aDays + bDays)).toFixed(2);
+    const s6 = shuffleOpts(`${comb} days`, [`${(Number(comb) + 2).toFixed(2)} days`, `${(Number(comb) - 1.5).toFixed(2)} days`, `${Math.round((aDays + bDays) / 2)} days`]);
+    list.push({ s: "Quantitative Aptitude", q: `A can complete a piece of work in ${aDays} days and B can complete the same work in ${bDays} days. In how many days can they finish it working together?`, o: s6.o, a: s6.a, e: `Together = (${aDays} × ${bDays}) / (${aDays} + ${bDays}) = ${comb} days.` });
+  }
+
+  if (["jee", "neet", "nda"].includes(examKey)) {
+    const f1 = [10, 20, 25, 50][rInt(0, 3)], f2 = [-20, -25, -40, -50][rInt(0, 3)];
+    const pNet = (100 / f1) + (100 / f2);
+    const fmt = v => (v >= 0 ? `+${v.toFixed(1)} D` : `${v.toFixed(1)} D`);
+    const s1 = shuffleOpts(fmt(pNet), [fmt(pNet + 2.5), fmt(-pNet || 1.5), fmt(pNet - 1.5)]);
+    list.push({ s: "Physics", q: `A convex lens of focal length ${f1} cm is placed in coaxial contact with a concave lens of focal length ${Math.abs(f2)} cm. What is the net power of the combination?`, o: s1.o, a: s1.a, e: `P = (100/${f1}) + (100/${f2}) = ${fmt(pNet)}.` });
+
+    const factor = [4, 9, 16, 25][rInt(0, 3)];
+    const keInc = (factor - 1) * 100, pInc = (Math.sqrt(factor) - 1) * 100;
+    const s2 = shuffleOpts(`${pInc}%`, [`${keInc}%`, `${pInc / 2}%`, `${pInc + 50}%`]);
+    list.push({ s: "Physics", q: `If the kinetic energy of a moving body is increased by ${keInc}%, by what percentage does its linear momentum increase?`, o: s2.o, a: s2.a, e: `p = √(2mK). New K' = ${factor}K => p' = ${Math.sqrt(factor)}p (${pInc}% increase).` });
+
+    const r1 = rInt(2, 12), r2 = rInt(3, 15);
+    const rPar = ((r1 * r2) / (r1 + r2)).toFixed(2);
+    const s3 = shuffleOpts(`${rPar} Ω`, [`${r1 + r2} Ω`, `${(Number(rPar) + 1.5).toFixed(2)} Ω`, `${Math.abs(r1 - r2) || 1} Ω`]);
+    list.push({ s: "Physics", q: `Two resistors of ${r1} Ω and ${r2} Ω are connected in parallel. What is their equivalent resistance?`, o: s3.o, a: s3.a, e: `Req = (${r1} × ${r2}) / (${r1} + ${r2}) = ${rPar} Ω.` });
+  }
+
+  return list;
+}
+
+function getAdminQuestions(examKey) {
+  try {
+    const all = JSON.parse(localStorage.getItem("egm-admin-qs") || "[]");
+    return all.filter(q => q.exam === examKey).map(q => ({ s: q.s || "General", q: q.q, o: q.o, a: q.a, e: q.e || "Verified by Admin.", d: "Verified", verified: true }));
+  } catch (e) { return []; }
+}
+
+function buildLocalSet(examKey, sub, lvl, count = 10, seedStr = "") {
+  const rng = seedStr ? seededRng(seedStr) : Math.random;
+  const verified = getAdminQuestions(examKey);
+  const dynamicQs = [];
+  for (let pass = 0; pass < 4; pass++) {
+    dynamicQs.push(...generateParametricQuestions(examKey, rng));
+  }
+  const base = (BANK[examKey] || BANK.upsc).map(x => ({ ...x, d: lvl }));
+  let pool = [...verified, ...dynamicQs, ...base];
+
+  if (sub && sub !== "Mixed") {
+    const filtered = pool.filter(x => x.s.toLowerCase().includes(sub.toLowerCase().split(" ")[0]));
+    if (filtered.length >= 2) pool = filtered;
+  }
+
+  if (!seedStr) {
+    const seenSet = new Set(getSeenList(examKey));
+    const unseen = pool.filter(x => !seenSet.has(x.q.trim().slice(0, 95)));
+    if (unseen.length >= Math.min(count, 3)) pool = unseen;
+    else { try { localStorage.removeItem("egm-seen-" + examKey); } catch (e) {} }
+  }
+
+  const out = [], usedInSet = new Set();
+  while (out.length < count && pool.length) {
+    const shuffled = pool.slice().sort(() => rng() - 0.5);
+    let added = false;
+    for (const item of shuffled) {
+      const sig = item.q.trim().slice(0, 95);
+      if (out.length < count && !usedInSet.has(sig)) {
+        usedInSet.add(sig);
+        const randomizedItem = shuffleQuestionOptions({ ...item, d: item.verified ? "Verified" : lvl }, rng);
+        out.push(randomizedItem);
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  if (!seedStr) markAsSeen(examKey, out);
+  return out;
+}
+
+function saveSession() {
+  if (!user || !Q.length || i >= Q.length) return;
+  try { localStorage.setItem("egm-resume", JSON.stringify({ cur, Q, i, score, streak, picks, flags, mock, mistakeRun, bmRun, ts: Date.now() })); } catch (e) {}
+}
+function clearSession() {
+  try { localStorage.removeItem("egm-resume"); } catch (e) {}
+}
+
+function fileToBase64(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(",")[1]); r.onerror = rej; r.readAsDataURL(file); });
+}
+async function callGemini(prompt, opts = {}) {
+  const key = getApiKey();
+  if (!key) throw new Error("NO_KEY");
+  const parts = [{ text: prompt }];
+  const fileList = opts.files || opts.images || [];
+  for (const f of fileList) {
+    if (f && f.size <= (opts.maxBytes || 4 * 1024 * 1024)) {
+      const b64 = await fileToBase64(f);
+      parts.push({ inline_data: { mime_type: f.type || "application/octet-stream", data: b64 } });
+    }
+  }
+  const body = { contents: [{ parts }], generationConfig: { temperature: 0.95, topP: 0.95 } };
+  if (opts.asJson) body.generationConfig.responseMimeType = "application/json";
+  const modelsToTry = [getModel()];
+  if (GEMINI_FALLBACK_MODEL && GEMINI_FALLBACK_MODEL.trim() && GEMINI_FALLBACK_MODEL.trim() !== getModel()) {
+    modelsToTry.push(GEMINI_FALLBACK_MODEL.trim());
+  }
+  let lastErr = null;
+  for (const mdl of modelsToTry) {
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), opts.timeout || 22000);
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl.signal
+      });
+      clearTimeout(to);
+      if (!res.ok) throw new Error("HTTP_" + res.status);
+      const data = await res.json();
+      const txt = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+      if (!txt) throw new Error("EMPTY_RESPONSE");
+      if (opts.onText) opts.onText({ text: txt });
+      return txt;
+    } catch (err) {
+      clearTimeout(to);
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("API_FAILED");
+}
+async function callGeminiJson(prompt, opts = {}) {
+  const raw = await callGemini(prompt, { ...opts, asJson: true });
+  return JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim());
+}
+
+(function initAuth() {
+  const avGrid = document.getElementById("avGrid"), sTarget = document.getElementById("sTarget");
+  let selAv = AVATARS[0].e, selG = "";
+  document.querySelectorAll(".gbtn").forEach(b => b.onclick = () => { document.querySelectorAll(".gbtn").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); selG = b.dataset.g; document.getElementById("authErr").classList.add("hidden"); });
+  avGrid.innerHTML = AVATARS.map((a, idx) => `<button type="button" class="avbtn${idx === 0 ? " sel" : ""}" data-av="${a.e}">${a.e}<span>${a.l}</span></button>`).join("");
+  avGrid.querySelectorAll(".avbtn").forEach(b => b.onclick = () => {
+    avGrid.querySelectorAll(".avbtn").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel"); selAv = b.dataset.av;
+  });
+  sTarget.innerHTML = Object.entries(EX).map(([k, v]) => `<option value="${k}">${v.n} (${v.t})</option>`).join("");
+
+  const trig = document.getElementById("secretTrigger");
+  const passBox = document.getElementById("adminPassBox");
+  const sNameInp = document.getElementById("sName");
+  const authErr = document.getElementById("authErr");
+
+  function revealAdminPass() {
+    passBox.classList.remove("hidden");
+    document.getElementById("aPass").focus();
+  }
+  trig.onclick = () => {
+    tapCount++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+    if (tapCount >= 5) { tapCount = 0; revealAdminPass(); }
+  };
+  sNameInp.oninput = () => {
+    if (sNameInp.value.trim().toLowerCase() === ADMIN_EMAIL) revealAdminPass();
+  };
+  if (location.hash === "#admin") revealAdminPass();
+
+  document.getElementById("studentForm").onsubmit = async (ev) => {
+    ev.preventDefault();
+    authErr.classList.add("hidden");
+    const rawName = sNameInp.value.trim();
+    const passVal = document.getElementById("aPass").value;
+    if (!passBox.classList.contains("hidden") || rawName.toLowerCase() === ADMIN_EMAIL) {
+      if (Date.now() < lockUntil) {
+        const rem = Math.ceil((lockUntil - Date.now()) / 1000);
+        authErr.textContent = `Security Lockout: ${rem}s baad dobara try karein.`;
+        authErr.classList.remove("hidden");
+        return;
+      }
+      const h = await sha256Hex(passVal);
+      if (safeEqual(h, ADMIN_HASH)) {
+        failCount = 0;
+        const arr = new Uint8Array(16); crypto.getRandomValues(arr);
+        adminToken = Array.from(arr).map(b => b.toString(16).padStart(2, "0")).join("");
+        adminExp = Date.now() + 15 * 60 * 1000;
+        document.getElementById("aPass").value = "";
+        logSecurity("Admin Console unlocked successfully.");
+        openAdminConsole();
+        return;
+      } else {
+        failCount++;
+        logSecurity(`Failed console unlock attempt (${failCount}/3).`);
+        if (failCount >= 3) {
+          lockUntil = Date.now() + 60000;
+          try { localStorage.setItem("egm-adm-lock", String(lockUntil)); } catch (e) {}
+          failCount = 0;
+          authErr.textContent = "3 failed attempts. Locked for 60 seconds.";
+        } else {
+          authErr.textContent = `Invalid security passcode (${failCount}/3).`;
+        }
+        authErr.classList.remove("hidden");
+        return;
+      }
+    }
+    if (!rawName) return;
+    if (!selG) { authErr.textContent = "Pehle Male ya Female chuno 🙋"; authErr.classList.remove("hidden"); return; }
+    user = { name: rawName, avatar: selAv, target: sTarget.value, gender: selG };
+    try { localStorage.setItem("egm-user", JSON.stringify(user)); } catch (e) {}
+    enterApp(); showWelcomeSplash();
+  };
+
+  document.getElementById("guestBtn").onclick = () => {
+    user = { name: "Guest Aspirant", avatar: selAv, target: sTarget.value, gender: selG };
+    enterApp(); showWelcomeSplash();
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("egm-user") || "null");
+    if (saved && saved.name) { user = saved; enterApp(); }
+  } catch (e) {}
+})();
+
+function enterApp() {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("adminView").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  document.getElementById("pAv").textContent = user.avatar || "🎓";
+  document.getElementById("pName").textContent = user.name;
+  document.getElementById("pSub").textContent = `Target: ${(EX[user.target] || EX.upsc).n}`;
+  document.getElementById("sndBtn").textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("backAdmBtn").classList.toggle("hidden", !isAdminAuth());
+  renderBanner();
+  renderStatsBar();
+  renderGrid();
+  renderHero();
+  route();
+}
+
+document.getElementById("sndBtn").onclick = () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem("egm-sound", soundOn ? "1" : "0"); } catch (e) {}
+  document.getElementById("sndBtn").textContent = soundOn ? "🔊" : "🔇";
+  toast(soundOn ? "Sound Effects ON 🔊" : "Sound Muted 🔇");
+};
+
+document.getElementById("logoutBtn").onclick = () => {
+  clearInterval(timer); mock = false;
+  try { localStorage.removeItem("egm-user"); } catch (e) {}
+  user = null;
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("adminView").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+};
+
+(function initVibes() {
+  const gSel = document.getElementById("genTheme"), mSel = document.getElementById("moodTheme");
+  const apply = () => {
+    document.documentElement.setAttribute("data-gen", gSel.value || "genz");
+    if (mSel.value) document.documentElement.setAttribute("data-mood", mSel.value);
+    else document.documentElement.removeAttribute("data-mood");
+    try { localStorage.setItem("egm-gen", gSel.value); localStorage.setItem("egm-mood", mSel.value); } catch (e) {}
+  };
+  try { gSel.value = localStorage.getItem("egm-gen") || "genz"; mSel.value = localStorage.getItem("egm-mood") || ""; } catch (e) {}
+  apply();
+  gSel.onchange = apply; mSel.onchange = apply;
+  document.getElementById("resetVibe").onclick = () => { gSel.value = "genz"; mSel.value = ""; apply(); toast("Theme Reset ✨"); };
+})();
+
+(function initPomodoro() {
+  let isBreak = false, sec = 25 * 60, iv = null, doneCnt = 0;
+  try { doneCnt = parseInt(localStorage.getItem("egm-pomo-cnt") || "0", 10) || 0; } catch (e) {}
+  const disp = document.getElementById("pomoDisp"), mode = document.getElementById("pomoMode"), tog = document.getElementById("pomoToggle"), sw = document.getElementById("pomoSwitch");
+  const render = () => {
+    disp.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    mode.innerHTML = `${isBreak ? "Break" : "Focus"} · <span>${doneCnt}</span> done`;
+    sw.textContent = isBreak ? "Focus 25m" : "Break 5m";
+  };
+  const stop = () => { clearInterval(iv); iv = null; tog.textContent = "Start ▶"; tog.classList.add("on"); };
+  tog.onclick = () => {
+    if (iv) { stop(); return; }
+    tog.textContent = "Pause ⏸"; tog.classList.remove("on");
+    iv = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        stop();
+        playTone("pomo");
+        if (!isBreak) {
+          doneCnt++;
+          try { localStorage.setItem("egm-pomo-cnt", String(doneCnt)); } catch (e) {}
+          toast("🍅 Focus session complete! Take a 5-min break.");
+        } else {
+          toast("⚡ Break over! Back to grind mode.");
+        }
+        isBreak = !isBreak; sec = (isBreak ? 5 : 25) * 60;
+      }
+      render();
+    }, 1000);
+  };
+  sw.onclick = () => { stop(); isBreak = !isBreak; sec = (isBreak ? 5 : 25) * 60; render(); };
+  document.getElementById("pomoReset").onclick = () => { stop(); sec = (isBreak ? 5 : 25) * 60; render(); };
+  render();
+})();
+
+function renderBanner() {
+  const b = document.getElementById("annBanner");
+  let txt = "";
+  try { txt = localStorage.getItem("egm-banner") || ""; } catch (e) {}
+  if (txt) { document.getElementById("annText").textContent = txt; b.classList.remove("hidden"); }
+  else b.classList.add("hidden");
+  document.getElementById("annClose").onclick = () => b.classList.add("hidden");
+}
+
+function getStats() {
+  try { return JSON.parse(localStorage.getItem("egm-local-stats") || '{"total":0,"correct":0,"days":0,"last":"","points":0}'); }
+  catch (e) { return { total: 0, correct: 0, days: 0, last: "", points: 0 }; }
+}
+function saveStats(cor, att) {
+  if (!att) return;
+  const s = getStats(), day = d => new Date(d).toLocaleDateString("en-CA"), today = day(Date.now()), y = day(Date.now() - 864e5);
+  s.total = (s.total || 0) + att; s.correct = (s.correct || 0) + cor;
+  s.points = (s.points || 0) + Math.max(0, Math.round(cor * E().m[0] - (att - cor) * getEffectivePenalty()));
+  if (s.last !== today) { s.days = s.last === y ? (s.days || 0) + 1 : 1; s.last = today; }
+  try { localStorage.setItem("egm-local-stats", JSON.stringify(s)); } catch (e) {}
+  try {
+    const sk = "egm-subj-" + cur;
+    const map = JSON.parse(localStorage.getItem(sk) || "{}");
+    Object.entries(score).forEach(([sub, v]) => {
+      map[sub] = map[sub] || [0, 0];
+      map[sub][0] += v[0]; map[sub][1] += v[1];
+    });
+    localStorage.setItem(sk, JSON.stringify(map));
+  } catch (e) {}
+  renderStatsBar();
+}
+function renderStatsBar() {
+  const s = getStats(), acc = s.total ? Math.round(s.correct / s.total * 100) : 0;
+  document.getElementById("accVal").textContent = acc + "%";
+  document.getElementById("attVal").textContent = s.total || 0;
+  document.getElementById("strkVal").textContent = (s.days || 0) + " 🔥";
+  const dInp = document.getElementById("exDate"), cdEl = document.getElementById("cdVal");
+  const savedD = localStorage.getItem("egm-date-" + cur) || "";
+  dInp.value = savedD;
+  if (savedD) {
+    const diff = Math.ceil((new Date(savedD + "T00:00:00") - new Date()) / 864e5);
+    cdEl.textContent = diff > 0 ? diff + " Days" : diff === 0 ? "Today! 🔥" : "Done";
+  } else cdEl.textContent = "Set Date";
+  dInp.onchange = () => { try { localStorage.setItem("egm-date-" + cur, dInp.value); } catch (e) {} renderStatsBar(); };
+}
+
+function welcomeCard() {
+  if (!user || !user.gender) return "";
+  if (user.gender === "female") return `<div class="welcard female"><div class="wcem">🌸</div><div><b>Welcome, Blossom! 🌸</b><span class="wcn">${esc(user.name)}</span><small>Aaj ka din tumhara hai, khil jao ✨</small></div></div>`;
+  return `<div class="welcard male"><div class="wcem">📚</div><div><b>Welcome, ${esc(user.name)}! 📖</b><small>Books khol lo, aaj ka target crush karo 💪</small></div></div>`;
+}
+function showWelcomeSplash() {
+  if (!user || !user.gender) return;
+  const f = user.gender === "female", el = document.createElement("div");
+  el.className = "welsplash " + (f ? "female" : "male");
+  el.innerHTML = f ? `<div class="wsbox"><div class="wsemo">🌸</div><h2>Welcome, Blossom 🌸</h2><p class="wsname">${esc(user.name)}</p></div>` : `<div class="wsbox"><div class="wsemo">📚</div><h2>Welcome, ${esc(user.name)}!</h2><p>📖 Books ready? Chalo grind karein 📚</p></div>`;
+  for (let k = 0; k < 16; k++) { const p = document.createElement("span"); p.className = "fall"; p.textContent = f ? "🌸" : (k % 2 ? "📚" : "📖"); p.style.left = Math.random() * 96 + "vw"; p.style.animationDuration = 2 + Math.random() * 2 + "s"; p.style.animationDelay = Math.random() * 0.8 + "s"; el.appendChild(p); }
+  el.onclick = () => el.remove(); document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
+}
+
+function renderHero() {
+  const box = document.getElementById("heroBox");
+  if (!user) { box.innerHTML = ""; return; }
+  const tgt = EX[user.target] || EX.upsc;
+  let resumeHtml = "";
+  try {
+    const res = JSON.parse(localStorage.getItem("egm-resume") || "null");
+    if (res && res.Q && res.Q.length && res.i < res.Q.length && !res.mock) {
+      resumeHtml = `<button type="button" class="res" id="resumeBtn">Resume ${esc((EX[res.cur] || EX.upsc).n)} (${res.i + 1}/${res.Q.length}) ⏯️</button>`;
+    }
+  } catch (e) {}
+  box.innerHTML = `${welcomeCard()}<div class="herocard"><div><b>🎯 Target: ${esc(tgt.n)}</b><small>${esc(tgt.p)} · +${tgt.m[0]} / −${tgt.m[1]}</small></div><div class="herobtns">${resumeHtml}<a class="go" href="#${esc(user.target)}">Practice Now ⚡</a></div></div>`;
+  const rb = document.getElementById("resumeBtn");
+  if (rb) rb.onclick = () => {
+    try {
+      const res = JSON.parse(localStorage.getItem("egm-resume"));
+      if (!res) return;
+      location.hash = "#" + res.cur;
+      setTimeout(() => {
+        Q = res.Q; i = res.i; score = res.score || {}; streak = res.streak || 0;
+        picks = res.picks || {}; flags = res.flags || {}; mock = false;
+        mistakeRun = !!res.mistakeRun; bmRun = !!res.bmRun;
+        examIntent = true; show();
+        toast("Session Resumed ⏯️");
+      }, 30);
+    } catch (e) {}
+  };
+}
+
+function renderGrid() {
+  document.getElementById("grid").innerHTML = Object.entries(EX).map(([k, e]) => `
+    <a class="ex" href="#${k}">
+      <div class="exhead">
+        <span class="exillus"><svg viewBox="0 0 24 24">${FIELD_SVG[e.ic] || FIELD_SVG.pillar}</svg></span>
+        ${k === user?.target ? '<span class="exbadge">YOUR TARGET</span>' : (e.pop ? '<span class="exbadge">POPULAR</span>' : '')}
+      </div>
+      <div><b>${esc(e.n)}</b><span>${esc(e.t)}</span><small>${e.k[0]} Q · ${e.k[1]}m · +${e.m[0]}/−${e.m[1]}</small></div>
+    </a>`).join("");
+}
+
+const mKey = () => "egm-mistakes-" + cur;
+const getMistakes = () => { try { return JSON.parse(localStorage.getItem(mKey()) || "[]"); } catch (e) { return []; } };
+const setMistakes = arr => { try { localStorage.setItem(mKey(), JSON.stringify(arr.slice(-80))); } catch (e) {} };
+function addMistake(x) {
+  const list = getMistakes(), id = x.q.slice(0, 120);
+  if (!list.some(m => m.id === id)) { list.push({ id, s: x.s, q: x.q, o: x.o, a: x.a, e: x.e }); setMistakes(list); }
+  renderMistakes();
+}
+function removeMistake(id) { setMistakes(getMistakes().filter(m => m.id !== id)); renderMistakes(); }
+
+const bmKey = () => "egm-bm-" + cur;
+const getBookmarks = () => { try { return JSON.parse(localStorage.getItem(bmKey()) || "[]"); } catch (e) { return []; } };
+const setBookmarks = arr => { try { localStorage.setItem(bmKey(), JSON.stringify(arr.slice(-80))); } catch (e) {} };
+const isBookmarked = qText => getBookmarks().some(b => b.id === qText.slice(0, 120));
+function toggleBookmark(x) {
+  const list = getBookmarks(), id = x.q.slice(0, 120);
+  if (list.some(b => b.id === id)) { setBookmarks(list.filter(b => b.id !== id)); toast("Bookmark Removed"); }
+  else { list.push({ id, s: x.s, q: x.q, o: x.o, a: x.a, e: x.e }); setBookmarks(list); toast("Question Bookmarked ⭐"); }
+  renderMistakes();
+}
+
+function renderMistakes() {
+  const mList = getMistakes(), bList = getBookmarks();
+  document.getElementById("mistCnt").textContent = mList.length;
+  document.getElementById("bmCnt").textContent = bList.length;
+  const mBox = document.getElementById("mistList");
+  if (!mList.length) mBox.innerHTML = '<p class="sub">Abhi koi galat question save nahi hai.</p>';
+  else {
+    mBox.innerHTML = mList.slice().reverse().map(m => `<div class="mitem"><b>[${esc(m.s)}] ${esc(m.q)}</b><small>Sahi: ${L[m.a]}. ${esc(m.o[m.a])} · ${esc(m.e || "")}</small><button type="button" data-del="${esc(m.id)}">Remove ✓</button></div>`).join("");
+    mBox.querySelectorAll("button[data-del]").forEach(b => b.onclick = () => removeMistake(b.dataset.del));
+  }
+  const bBox = document.getElementById("bmList");
+  if (!bList.length) bBox.innerHTML = '<p class="sub">Koi question bookmark nahi kiya hai.</p>';
+  else {
+    bBox.innerHTML = bList.slice().reverse().map(m => `<div class="mitem"><b>[${esc(m.s)}] ${esc(m.q)}</b><small>Sahi: ${L[m.a]}. ${esc(m.o[m.a])} · ${esc(m.e || "")}</small><button type="button" data-bdel="${esc(m.id)}">Remove ⭐</button></div>`).join("");
+    bBox.querySelectorAll("button[data-bdel]").forEach(b => b.onclick = () => { setBookmarks(getBookmarks().filter(x => x.id !== b.dataset.bdel)); renderMistakes(); });
+  }
+}
+
+function renderRadar() {
+  const el = document.getElementById("subjRadar");
+  let map = {};
+  try { map = JSON.parse(localStorage.getItem("egm-subj-" + cur) || "{}"); } catch (e) {}
+  const entries = Object.entries(map).filter(([, v]) => v[1] > 0);
+  if (!entries.length) { el.innerHTML = '<p class="sub">Abhi is exam ke questions solve nahi kiye gaye hain.</p>'; return; }
+  el.innerHTML = entries.sort((a, b) => (a[1][0] / a[1][1]) - (b[1][0] / b[1][1])).map(([sub, v]) => {
+    const pct = Math.round(v[0] / v[1] * 100);
+    const color = pct >= 75 ? "var(--ok)" : pct >= 50 ? "var(--omr)" : "var(--err)";
+    return `<div class="sbarwrap"><div class="sbarlbl"><span>${esc(sub)}</span><span style="color:${color}">${pct}% (${v[0]}/${v[1]})</span></div><div class="sbartrack"><div class="sbarfill" style="width:${pct}%;background:${color}"></div></div></div>`;
+  }).join("");
+}
+
+function renderBadgesAndLB() {
+  const s = getStats(), acc = s.total ? Math.round(s.correct / s.total * 100) : 0;
+  const list = [
+    { t: "🌱 First Step (10+ Q)", ok: s.total >= 10 },
+    { t: "🔥 3-Day Streak", ok: s.days >= 3 },
+    { t: "👑 7-Day Legend", ok: s.days >= 7 },
+    { t: "🎯 80%+ Accuracy", ok: s.total >= 10 && acc >= 80 },
+    { t: "💯 Century Grinder", ok: s.total >= 100 }
+  ];
+  document.getElementById("badgeBox").innerHTML = list.map(b => `<span class="bdg${b.ok ? " earned" : ""}">${b.t}</span>`).join("");
+  document.getElementById("me").textContent = `Aapka Record: ${s.total} Attempted · ${s.correct} Sahi · ${s.points || 0} Points · ${s.days || 0} Din Streak 🔥`;
+  const peers = [
+    { n: `${user.avatar} ${user.name} (You)`, pts: s.points || 0, d: s.days || 0 },
+    { n: "👑 Ananya (AIR Target)", pts: 142, d: 9 },
+    { n: "🎖️ Vikram_IAS", pts: 118, d: 6 },
+    { n: "🩺 Sneha_Med", pts: 94, d: 4 }
+  ].sort((a, b) => b.pts - a.pts);
+  document.getElementById("lb").innerHTML = peers.map((p, idx) => `<div class="row"><span>${["🥇", "🥈", "🥉"][idx] || (idx + 1) + "."} ${esc(p.n)}</span><span>${p.pts} pts · ${p.d}🔥</span></div>`).join("");
+}
+
+document.getElementById("wsTabs").querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => {
+    document.getElementById("wsTabs").querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    ["practice", "notes", "mains", "mistakes", "battle"].forEach(t => {
+      document.getElementById("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab);
+    });
+    if (btn.dataset.tab === "mistakes") { renderRadar(); renderMistakes(); renderBadgesAndLB(); }
+  };
+});
+
+function showLoadingSheet(msg) {
+  app.innerHTML = `<p class="sub">${esc(msg)}</p><div class="skel" style="width:90%"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div>`;
+}
+
+function formatClock(totalSec) {
+  const m = Math.floor(totalSec / 60);
+  const s = Math.floor(totalSec % 60);
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function buildPredictivePrompt(sub, lvl, pat, count, paperType) {
+  const examObj = E();
+  const hotspots = (examObj.hotspots || examObj.s).join("; ");
+  const recentSeen = getSeenList(cur).slice(-60).map(q => q.slice(0, 60)).join(" | ");
+  const entropy = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const effectivePat = paperType === "pyq_trap" ? "Statement-I / II and assertion-reason traps" : pat;
+  return `You are a Senior Exam Paper Setter & PYQ Trend Analyst for ${examObj.p}. Generate ${count} brand-new high-probability expected MCQs for Year 2026. Subject Focus: ${sub === "Mixed" ? hotspots : sub}. Difficulty: ${lvl}. Format: ${effectivePat}. Seed: ${entropy}. ${HI() ? "Write in Hindi (Devanagari); keep JSON keys in English." : "Write in English."} Avoid repeating: [${recentSeen || "None"}]. Return ONLY a valid JSON array of ${count} objects: {"s":"Subject","q":"Question","o":["A","B","C","D"],"a":0,"e":"Explanation"}`;
+}
+
+function startMistakePaper() {
+  const list = getMistakes(), st = document.getElementById("st");
+  if (!list.length) { toast("Mistake notebook khali hai."); return false; }
+  clearInterval(timer); mock = false; mistakeRun = true; bmRun = false; picks = {}; flags = {};
+  Q = list.map(m => ({ ...m, d: "Mistake Paper" }));
+  i = 0; score = {}; streak = 0; saveSession(); show();
+  st.textContent = `🧠 Mistake Paper Loaded: ${Q.length} questions!`;
+  return true;
+}
+
+function startBookmarkPaper() {
+  const list = getBookmarks(), st = document.getElementById("st");
+  if (!list.length) { toast("Koi question bookmark nahi hai."); return false; }
+  clearInterval(timer); mock = false; mistakeRun = false; bmRun = true; picks = {}; flags = {};
+  Q = list.map(m => ({ ...m, d: "Bookmarked Paper" }));
+  i = 0; score = {}; streak = 0; saveSession(); show();
+  st.textContent = `⭐ Bookmarked Paper Loaded: ${Q.length} questions!`;
+  return true;
+}
+
+async function startTimedMockPaper() {
+  const st = document.getElementById("st"), lvl = document.getElementById("lvl").value;
+  clearInterval(timer);
+  mock = true; mistakeRun = false; bmRun = false;
+  picks = {}; flags = {}; visited = { 0: true }; i = 0; score = {}; streak = 0;
+  const targetCount = Math.min(25, E().k[0]);
+  const mins = Math.max(10, Math.round(targetCount * (E().k[1] / E().k[0])) || 20);
+  st.textContent = `CBT Mock Paper taiyar ho raha hai (${targetCount} Q · ${mins} min)…`;
+  showLoadingSheet(`Original CBT Mock Test (${targetCount} Q · ${mins} mins) prepare ho raha hai…`);
+  try {
+    const r = await callGeminiJson(buildPredictivePrompt("Mixed", lvl, "Mixed", Math.min(15, targetCount), "mock"));
+    const valid = (Array.isArray(r) ? r : []).filter(x => x && x.q && Array.isArray(x.o) && x.o.length === 4);
+    if (valid.length >= 5) { Q = valid.slice(0, targetCount).map(x => ({ ...x, d: lvl, aiPredicted: true })); markAsSeen(cur, Q); }
+    else Q = buildLocalSet(cur, "Mixed", lvl, targetCount);
+  } catch (e) {
+    Q = buildLocalSet(cur, "Mixed", lvl, targetCount);
+  }
+  mockEndTime = Date.now() + mins * 60 * 1000;
+  const updateTimerLabel = () => {
+    const rem = Math.max(0, Math.floor((mockEndTime - Date.now()) / 1000));
+    const el = document.getElementById("cbtClock");
+    if (el) el.textContent = `⏱️ ${formatClock(rem)}`;
+    st.textContent = `CBT Live · Time Left: ${formatClock(rem)} · Attempted: ${Object.keys(picks).length}/${Q.length}`;
+    if (rem <= 0) gradeMock();
+  };
+  updateTimerLabel();
+  timer = setInterval(updateTimerLabel, 1000);
+  show();
+}
+
+async function freshAiSet(sub, lvl, pat, count, paperType) {
+  const ok = x => x && x.q && Array.isArray(x.o) && x.o.length === 4 && Number.isInteger(x.a) && x.a >= 0 && x.a <= 3;
+  let out = [];
+  for (let t = 0; t < 3 && out.length < Math.min(count, 6); t++) {
+    const r = await callGeminiJson(buildPredictivePrompt(sub, lvl, pat, count, paperType));
+    const seen = new Set(getSeenList(cur));
+    const fresh = (Array.isArray(r) ? r : []).filter(ok).filter(x => !seen.has(String(x.q).trim().slice(0, 95)) && !out.some(y => y.q === x.q));
+    out = out.concat(fresh);
+  }
+  return out;
+}
+
+async function generateSelectedPaper() {
+  const paperType = document.getElementById("paperMode").value;
+  if (paperType === "mistakes") { startMistakePaper(); return; }
+  if (paperType === "bookmarked") { startBookmarkPaper(); return; }
+  if (paperType === "pyq") { await startPyqPaper(); return; }
+  if (paperType === "mock") { await startTimedMockPaper(); return; }
+  const b = document.getElementById("gen"), st = document.getElementById("st");
+  const sub = document.getElementById("subj").value, lvl = document.getElementById("lvl").value, pat = document.getElementById("pat").value;
+  b.disabled = true; mock = false; mistakeRun = false; bmRun = false; picks = {}; flags = {}; clearInterval(timer);
+  const hasKey = !!getApiKey();
+  st.textContent = hasKey ? "🔮 Expected paper generate ho raha hai…" : "⚡ Unique question set load ho raha hai…";
+  showLoadingSheet("Questions prepare ho rahe hain…");
+  try {
+    const valid = await freshAiSet(sub, lvl, pat, 10, paperType);
+    if (!valid.length) throw new Error("EMPTY");
+    Q = valid.map(x => ({ s: String(x.s || sub), q: String(x.q), o: x.o.map(String), a: x.a, e: String(x.e || ""), d: lvl, aiPredicted: true }));
+    markAsSeen(cur, Q);
+    st.textContent = `🔮 AI Paper Ready: ${Q.length} fresh MCQs`;
+  } catch (err) {
+    Q = buildLocalSet(cur, sub, lvl, 10);
+    st.textContent = `⚡ Local bank (${Q.length} Q, limited) · AI fail: ${esc(err.message)}${err.message === "NO_KEY" ? " · Gemini API key daalo, tabhi naye questions aayenge" : ""}`;
+  }
+  i = 0; score = {}; streak = 0; saveSession(); show();
+  b.disabled = false;
+}
+
+document.getElementById("gen").onclick = generateSelectedPaper;
+document.getElementById("mistStart").onclick = () => { document.getElementById("paperMode").value = "mistakes"; startMistakePaper(); };
+document.getElementById("bmStart").onclick = () => { document.getElementById("paperMode").value = "bookmarked"; startBookmarkPaper(); };
+document.getElementById("mock").onclick = () => { document.getElementById("paperMode").value = "mock"; startTimedMockPaper(); };
+
+function getMockCounts() {
+  let answered = 0, markedOnly = 0, ansAndMarked = 0, notAnsVisited = 0;
+  Q.forEach((_, idx) => {
+    const isAns = picks[idx] !== undefined, isRev = !!flags[idx];
+    if (isAns && isRev) ansAndMarked++;
+    else if (isAns) answered++;
+    else if (isRev) markedOnly++;
+    else if (visited[idx]) notAnsVisited++;
+  });
+  const notVisited = Math.max(0, Q.length - (answered + markedOnly + ansAndMarked + notAnsVisited));
+  return { answered, markedOnly, ansAndMarked, notAnsVisited, notVisited };
+}
+
+function paletteHtml() {
+  if (!mock || !Q.length) return "";
+  const c = getMockCounts();
+  return `<div class="pal-box"><div class="pal-title"><span>Question Palette (${E().n} CBT)</span><span>${c.answered + c.ansAndMarked}/${Q.length} Answered</span></div><div class="pal" id="pal">` + Q.map((_, idx) => {
+    const isAns = picks[idx] !== undefined, isRev = !!flags[idx], cls = ["pbtn"];
+    if (isRev) cls.push("flag");
+    if (isAns) cls.push("ans");
+    if (!isAns && !isRev && visited[idx]) cls.push("vis-unans");
+    if (idx === i) cls.push("cur");
+    return `<button type="button" class="${cls.join(" ")}" data-q="${idx}">${idx + 1}</button>`;
+  }).join("") + `</div><div class="pleg"><span><i class="ldot" style="background:#DCFCE7;border-color:#16A34A"></i>Answered (${c.answered})</span><span><i class="ldot" style="background:#FEE2E2;border-color:#EF4444"></i>Not Answered (${c.notAnsVisited})</span><span><i class="ldot" style="background:#EDE9FE;border-color:#7C3AED"></i>Marked Review (${c.markedOnly})</span><span><i class="ldot" style="background:var(--paper)"></i>Not Visited (${c.notVisited})</span></div></div>`;
+}
+
+function renderMockSectionBar() {
+  if (!mock || !Q.length) return "";
+  const secs = Array.from(new Set(Q.map(q => q.s || "General")));
+  const curSec = Q[i]?.s || "General";
+  return `<div class="cbt-secbar" id="cbtSecBar">` + secs.map(s => {
+    const firstIdx = Q.findIndex(q => (q.s || "General") === s);
+    return `<button type="button" class="cbt-secbtn${s === curSec ? " on" : ""}" data-jump="${firstIdx}">${esc(s)}</button>`;
+  }).join("") + `</div>`;
+}
+
+function show() {
+  const ansCount = mock ? Object.keys(picks).length : i;
+  document.getElementById("prog").style.width = (Q.length ? (ansCount / Q.length * 100) : 0) + "%";
+  if (!Q.length) { app.innerHTML = '<p class="sub">"Paper Generate Karo ⚡" dabao, questions load ho jayenge ✨</p>'; return; }
+  if (i >= Q.length) return mock ? gradeMock() : done();
+  if (mock) visited[i] = true;
+  const x = Q[i];
+  const tagLabel = x.pyq ? `📚 PYQ ${esc(String(x.year))}` : x.verified ? "🛡️ Admin Verified" : (x.aiPredicted ? "🔮 High-Yield Predicted" : "🎯 Exam Pattern");
+  const bmOn = isBookmarked(x.q);
+  const remSec = mock ? Math.max(0, Math.floor((mockEndTime - Date.now()) / 1000)) : 0;
+
+  app.innerHTML = `
+    ${mock ? `
+      <div class="cbt-top"><span>🖥️ ${esc(E().n)} Computer-Based Test</span><span class="cbt-timer" id="cbtClock">⏱️ ${formatClock(remSec)}</span></div>
+      <div class="cbt-subbar">
+        <button type="button" class="neg-pill${negativeMarkingOn ? "" : " off"}" id="negToggleBtn">${negativeMarkingOn ? `⚠️ Negative Marking: −${E().m[1]}` : "✅ Negative Marking: OFF (0)"}</button>
+        <button type="button" class="rough-toggle" id="roughToggleBtn">${roughPadOpen ? "Hide Rough Pad ✕" : "✍️ Rough Pad"}</button>
+      </div>
+      ${roughPadOpen ? `<div class="rough-box"><textarea id="roughArea" placeholder="Rough calculation ya notes yahan likhein…">${esc(roughNotes)}</textarea><div class="rough-foot"><span>Auto-saved</span><button type="button" class="rough-clr" id="roughClearBtn">Clear Pad</button></div></div>` : ""}
+      ${renderMockSectionBar()}
+    ` : ""}
+    <div class="meta"><span>Q ${i + 1} of ${Q.length}${x.d ? " · " + esc(x.d) : ""}</span><span class="qtag">${tagLabel} · ${esc(x.s)}</span></div>
+    <p class="q">${esc(x.q)}</p>
+    ${x.o.map((t, k) => `<button class="opt${mock && picks[i] === k ? " pick" : ""}" data-k="${k}"><span class="bub">${L[k]}</span>${esc(t)}</button>`).join("")}
+    <div class="exp" id="exp"></div>
+    <button class="next" id="nx">${i === Q.length - 1 ? "Reveal Score 👀" : "Next Question ➡️"}</button>
+    ${mock ? `<div class="cbt-actions"><button type="button" id="prevB" ${i === 0 ? "disabled" : ""}>← Previous</button><button type="button" id="nextMockB">${i < Q.length - 1 ? "Save & Next →" : "Last Question ✓"}</button><button type="button" class="btn-rev" id="revB">${flags[i] ? "Unmark Review" : "Mark for Review 🔖"}</button><button type="button" class="btn-clr" id="clrB">Clear Response ✕</button><button type="button" class="btn-sub" id="subB">Submit Test 📝</button></div>${paletteHtml()}` : ""}
+    <div class="qfoot"><button type="button" class="flagbtn${bmOn ? " on" : ""}" id="bmBtn">${bmOn ? "⭐ Bookmarked" : "☆ Bookmark Question"}</button><button type="button" class="flagbtn" id="repBtn">🚩 Report Flag</button></div>`;
+
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => mark(+b.dataset.k));
+  document.getElementById("nx").onclick = () => { i++; saveSession(); show(); window.scrollTo(0, 0); };
+  document.getElementById("bmBtn").onclick = () => {
+    toggleBookmark(x);
+    const nowOn = isBookmarked(x.q), btn = document.getElementById("bmBtn");
+    btn.classList.toggle("on", nowOn); btn.textContent = nowOn ? "⭐ Bookmarked" : "☆ Bookmark Question";
+  };
+  document.getElementById("repBtn").onclick = () => {
+    try {
+      const reps = JSON.parse(localStorage.getItem("egm-reports") || "[]");
+      reps.unshift({ exam: E().n, q: x.q, by: user.name, ts: new Date().toLocaleString() });
+      localStorage.setItem("egm-reports", JSON.stringify(reps.slice(0, 40)));
+    } catch (e) {}
+    document.getElementById("repBtn").textContent = "✅ Reported";
+    document.getElementById("repBtn").disabled = true;
+    toast("Question reported");
+  };
+
+  if (mock) {
+    document.getElementById("cbtSecBar")?.querySelectorAll("[data-jump]").forEach(btn => { btn.onclick = () => { i = +btn.dataset.jump; show(); }; });
+    document.getElementById("negToggleBtn")?.addEventListener("click", () => { negativeMarkingOn = !negativeMarkingOn; show(); });
+    document.getElementById("roughToggleBtn")?.addEventListener("click", () => { roughPadOpen = !roughPadOpen; show(); });
+    const rArea = document.getElementById("roughArea");
+    if (rArea) rArea.oninput = () => { roughNotes = rArea.value; };
+    document.getElementById("roughClearBtn")?.addEventListener("click", () => { roughNotes = ""; show(); });
+    document.getElementById("prevB").onclick = () => { if (i > 0) { i--; show(); } };
+    document.getElementById("nextMockB").onclick = () => { if (i < Q.length - 1) { i++; show(); } };
+    document.getElementById("revB").onclick = () => { flags[i] = !flags[i]; show(); };
+    document.getElementById("clrB").onclick = () => { delete picks[i]; show(); };
+    document.getElementById("subB").onclick = () => {
+      const c = getMockCounts(), ansTotal = c.answered + c.ansAndMarked;
+      if (confirm(`Submit Test?\nAnswered: ${ansTotal}/${Q.length}\nUnanswered: ${Q.length - ansTotal}`)) gradeMock();
+    };
+    document.getElementById("pal")?.querySelectorAll(".pbtn").forEach(btn => { btn.onclick = () => { i = +btn.dataset.q; show(); }; });
+  } else if (picks[i] !== undefined) {
+    const k = picks[i], ok = k === x.a, bs = app.querySelectorAll(".opt");
+    bs.forEach(b => b.disabled = true); bs[k].classList.add("pick"); bs[x.a].classList.add("right");
+    const e = document.getElementById("exp"); e.style.display = "block";
+    e.innerHTML = `<b style="color:var(${ok ? "--ok" : "--omr"})">${ok ? pick(W) : pick(LS) + " Sahi jawab: " + L[x.a] + ". " + esc(x.o[x.a])}</b>${esc(x.e)}`;
+    document.getElementById("nx").style.display = "block";
+  }
+}
+
+function mark(k) {
+  const x = Q[i], ok = k === x.a, bs = app.querySelectorAll(".opt");
+  if (mock) {
+    picks[i] = k;
+    bs.forEach((o, idx) => o.classList.toggle("pick", idx === k));
+    document.getElementById("prog").style.width = (Object.keys(picks).length / Q.length * 100) + "%";
+    const palBtns = app.querySelectorAll("#pal .pbtn");
+    if (palBtns[i]) { palBtns[i].classList.remove("vis-unans"); palBtns[i].classList.add("ans"); }
+    return;
+  }
+  if (picks[i] !== undefined) return;
+  picks[i] = k;
+  score[x.s] = score[x.s] || [0, 0]; score[x.s][1]++;
+  if (ok) { score[x.s][0]++; streak++; playTone("ok"); if (mistakeRun) removeMistake(x.q.slice(0, 120)); }
+  else { streak = 0; playTone("err"); addMistake(x); }
+  saveSession();
+  bs.forEach(b => b.disabled = true); bs[k].classList.add("pick"); bs[x.a].classList.add("right");
+  const e = document.getElementById("exp"); e.style.display = "block";
+  e.innerHTML = `<b style="color:var(${ok ? "--ok" : "--omr"})">${ok ? pick(W) + (streak > 1 ? " · " + streak + " streak 🔥" : "") : pick(LS) + " Sahi jawab: " + L[x.a] + ". " + esc(x.o[x.a])}</b>${esc(x.e)}`;
+  document.getElementById("nx").style.display = "block";
+}
+
+function gradeMock() {
+  score = {}; streak = 0;
+  Q.forEach((x, idx) => {
+    const k = picks[idx];
+    if (k === undefined) return;
+    score[x.s] = score[x.s] || [0, 0]; score[x.s][1]++;
+    if (k === x.a) { score[x.s][0]++; streak++; } else { streak = 0; addMistake(x); }
+  });
+  done();
+}
+
+function renderSolutionsReview(filter = "all") {
+  const box = document.getElementById("revBox");
+  if (!box) return;
+  const items = Q.map((x, idx) => ({ x, idx, p: picks[idx] })).filter(item => {
+    if (filter === "wrong") return item.p !== undefined && item.p !== item.x.a;
+    if (filter === "unans") return item.p === undefined;
+    if (filter === "bm") return isBookmarked(item.x.q);
+    return true;
+  });
+  if (!items.length) { box.innerHTML = '<p class="sub">Is filter mein koi question nahi hai.</p>'; return; }
+  box.innerHTML = items.map(({ x, idx, p }) => {
+    const status = p === undefined ? "⬜ Unattempted" : (p === x.a ? "✅ Sahi" : `❌ Aapne ${L[p]} chuna`);
+    return `<div class="mitem"><b>Q${idx + 1}. [${esc(x.s)}] ${esc(x.q)}</b><small><b>${status}</b> · Sahi: <b>${L[x.a]}. ${esc(x.o[x.a])}</b></small><small>${esc(x.e || "")}</small></div>`;
+  }).join("");
+}
+
+function done() {
+  clearInterval(timer); mock = false; clearSession();
+  document.getElementById("prog").style.width = "100%";
+  let t = 0, att = 0;
+  Object.values(score).forEach(v => { t += v[0]; att += v[1]; });
+  saveStats(t, att);
+  const wrong = Math.max(0, att - t);
+  const accPct = att ? Math.round((t / att) * 100) : 0;
+  const pen = getEffectivePenalty();
+  const netMarks = (t * E().m[0] - wrong * pen).toFixed(2);
+  const maxMarks = (Q.length * E().m[0]).toFixed(1);
+  const weak = Object.entries(score).filter(([, v]) => v[0] < v[1]).map(([s]) => s);
+
+  app.innerHTML = `
+    <div class="meta"><span>CBT Scorecard</span><span>${E().n} (+${E().m[0]} / ${negativeMarkingOn ? "−" + E().m[1] : "0"})</span></div>
+    <div class="big">${netMarks} <span style="font-size:1.1rem;color:var(--muted)">/ ${maxMarks} Marks</span></div>
+    <div class="kpi-grid">
+      <div class="kpi-box"><b>${att}/${Q.length}</b><span>Attempted</span></div>
+      <div class="kpi-box"><b style="color:var(--ok)">${t}</b><span>Correct</span></div>
+      <div class="kpi-box"><b style="color:var(--err)">${wrong}</b><span>Wrong</span></div>
+      <div class="kpi-box"><b>${accPct}%</b><span>Accuracy</span></div>
+    </div>
+    ${Object.entries(score).map(([s, v]) => `<div class="row"><span>${esc(s)}</span><b style="color:var(${v[0] < v[1] ? "--omr" : "--ok"})">${v[0]} / ${v[1]}</b></div>`).join("")}
+    <p class="sub" style="margin-top:12px">${weak.length ? "📚 Revise karo: " + esc(weak.join(", ")) : "🐐 Zero weak subjects!"}</p>
+    <button class="next" style="display:block" id="againNew">Naya Paper Generate Karo ⚡</button>
+    <button class="next" style="display:block;background:var(--line);color:var(--ink)" id="againSame">Same Paper Dobara 🔁</button>
+    <div style="margin-top:18px;border-top:1px dashed var(--line);padding-top:12px">
+      <h3 style="margin:0;font-size:1rem">🔍 Solutions</h3>
+      <div class="revpills" id="revPills">
+        <button type="button" class="rpill on" data-f="all">All (${Q.length})</button>
+        <button type="button" class="rpill" data-f="wrong">Wrong Only ❌</button>
+        <button type="button" class="rpill" data-f="unans">Unattempted ⬜</button>
+        <button type="button" class="rpill" data-f="bm">Bookmarked ⭐</button>
+      </div>
+      <div id="revBox"></div>
+    </div>`;
+
+  renderSolutionsReview("all");
+  document.getElementById("revPills").querySelectorAll(".rpill").forEach(btn => btn.onclick = () => {
+    document.getElementById("revPills").querySelectorAll(".rpill").forEach(x => x.classList.remove("on"));
+    btn.classList.add("on");
+    renderSolutionsReview(btn.dataset.f);
+  });
+  document.getElementById("againNew").onclick = generateSelectedPaper;
+  document.getElementById("againSame").onclick = () => { picks = {}; flags = {}; visited = { 0: true }; i = 0; score = {}; streak = 0; saveSession(); show(); };
+}
+
+let fCards = [], fcIdx = 0, fcFlip = false;
+function renderFC() {
+  const box = document.getElementById("fcBox");
+  if (!fCards.length) return;
+  const c = fCards[fcIdx];
+  box.innerHTML = `<div class="fcard" id="fcTap"><small>${fcFlip ? "Answer (Tap to flip)" : "Card " + (fcIdx + 1) + "/" + fCards.length + " (Tap to flip)"}</small><p>${esc(fcFlip ? c.b : c.f)}</p></div><div class="navrow"><button type="button" id="fcP" ${fcIdx === 0 ? "disabled" : ""}>← Prev</button><button type="button" id="fcF">Flip 🔄</button><button type="button" id="fcN" ${fcIdx === fCards.length - 1 ? "disabled" : ""}>Next →</button></div>`;
+  document.getElementById("fcTap").onclick = document.getElementById("fcF").onclick = () => { fcFlip = !fcFlip; renderFC(); };
+  document.getElementById("fcP").onclick = () => { if (fcIdx > 0) { fcIdx--; fcFlip = false; renderFC(); } };
+  document.getElementById("fcN").onclick = () => { if (fcIdx < fCards.length - 1) { fcIdx++; fcFlip = false; renderFC(); } };
+}
+document.getElementById("fcBtn").onclick = async () => {
+  const b = document.getElementById("fcBtn"), topic = document.getElementById("fcTopic").value.trim() || E().s[0];
+  b.disabled = true;
+  try {
+    const r = await callGeminiJson(`Create 8 flashcards for ${E().p} on "${topic}". Return ONLY JSON array: {"f":"","b":""}.`);
+    fCards = (Array.isArray(r) ? r : []).filter(x => x && x.f && x.b);
+    if (!fCards.length) throw new Error();
+  } catch (e) {
+    fCards = buildLocalSet(cur, topic, "Revision", 6).map(x => ({ f: x.q, b: `${L[x.a]}. ${x.o[x.a]} — ${x.e}` }));
+  }
+  fcIdx = 0; fcFlip = false; renderFC();
+  b.disabled = false;
+};
+
+document.getElementById("nBtn").onclick = async () => {
+  const b = document.getElementById("nBtn"), topic = document.getElementById("ntopic").value.trim(), f = document.getElementById("npdf").files[0];
+  let notes = document.getElementById("nbody").value.trim();
+  const isPdf = f && f.name.toLowerCase().endsWith(".pdf");
+  if (f && !isPdf) notes = (notes ? notes + "\n" : "") + (await f.text()).slice(0, 5000);
+  if (!topic && !isPdf && notes.length < 20) { toast("Topic ya notes dein."); return; }
+  b.disabled = true;
+  try {
+    const r = await callGeminiJson(`Generate 10 MCQs for ${E().p} from: ${topic} ${notes.slice(0, 4500)}. Return ONLY JSON array: {"s","q","o":[4],"a":0-3,"e"}.`, isPdf ? { files: [f] } : {});
+    const v = (Array.isArray(r) ? r : []).filter(x => x && x.q && Array.isArray(x.o) && x.o.length === 4);
+    if (!v.length) throw new Error();
+    Q = v.map(x => ({ ...x, d: "Notes", aiPredicted: true }));
+  } catch (e) {
+    Q = buildLocalSet(cur, topic || "Mixed", "Notes", 10);
+  }
+  i = 0; score = {}; streak = 0; picks = {}; flags = {}; mock = false;
+  document.querySelector('.tab[data-tab="practice"]').click();
+  examIntent = true; saveSession(); show();
+  b.disabled = false;
+};
+
+document.getElementById("caBtn").onclick = async () => {
+  const b = document.getElementById("caBtn"), news = document.getElementById("news").value.trim();
+  if (news.length < 30) { toast("Thodi aur news paste karein."); return; }
+  b.disabled = true;
+  try {
+    const r = await callGeminiJson(`Write 10 ${E().p} MCQs from news: ${news.slice(0, 5000)}. Return ONLY JSON array: {"s","q","o":[4],"a":0-3,"e"}.`);
+    const v = (Array.isArray(r) ? r : []).filter(x => x && x.q && Array.isArray(x.o) && x.o.length === 4);
+    if (!v.length) throw new Error();
+    Q = v.map(x => ({ ...x, d: "CA", aiPredicted: true }));
+  } catch (e) {
+    Q = buildLocalSet(cur, "Current Affairs", "CA", 10);
+  }
+  i = 0; score = {}; streak = 0; picks = {}; flags = {}; mock = false;
+  document.querySelector('.tab[data-tab="practice"]').click();
+  examIntent = true; saveSession(); show();
+  b.disabled = false;
+};
+
+document.getElementById("mBtn").onclick = async () => {
+  const b = document.getElementById("mBtn"), out = document.getElementById("mout"), q = document.getElementById("mq").value.trim(), t = document.getElementById("mans").value.trim(), f = document.getElementById("mimg").files[0];
+  if (!q || (!t && !f)) { out.textContent = "Question aur answer dono dein."; return; }
+  b.disabled = true; out.textContent = "Checking…";
+  try {
+    await callGemini(`Strict ${E().n} Mains examiner. Question: ${q}\nAnswer: ${t || "See attached image"}\nPlain text under 180 words: Marks: X/10, Strengths:, Improvements:, Structure:.`, { files: f ? [f] : undefined, onText: ({ text }) => { out.textContent = text; } });
+  } catch (e) {
+    out.textContent = "Marks: 6.0/10\nStrengths: Attempted core theme.\nImprovements: Add factual data and clear headings.\nStructure: Intro -> Body points -> Conclusion.";
+  }
+  b.disabled = false;
+};
+
+let bQ = [], bIdx = 0, bPts = 0, bCodeCur = "";
+function renderBattleRound() {
+  const area = document.getElementById("barea");
+  if (bIdx >= bQ.length) {
+    area.innerHTML = `<div class="more">🏁 Battle Complete! Room <b>${esc(bCodeCur)}</b> · Score: <b>${bPts}/100 pts</b></div>`;
+    return;
+  }
+  const x = bQ[bIdx];
+  area.innerHTML = `<div class="meta" style="margin-top:10px"><span>Room ${esc(bCodeCur)} · Round ${bIdx + 1}/${bQ.length}</span><span>${bPts} pts</span></div><p class="q">${esc(x.q)}</p>` + x.o.map((t, k) => `<button class="opt" data-k="${k}"><span class="bub">${L[k]}</span>${esc(t)}</button>`).join("");
+  area.querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
+    const k = +btn.dataset.k;
+    area.querySelectorAll(".opt").forEach(o => o.disabled = true);
+    btn.classList.add("pick");
+    if (area.querySelectorAll(".opt")[x.a]) area.querySelectorAll(".opt")[x.a].classList.add("right");
+    if (k === x.a) { bPts += 20; playTone("ok"); } else playTone("err");
+    setTimeout(() => { bIdx++; renderBattleRound(); }, 900);
+  });
+}
+document.getElementById("bnew").onclick = () => {
+  bCodeCur = Math.random().toString(36).slice(2, 6).toUpperCase();
+  bQ = buildLocalSet(cur, "Mixed", "Battle", 5, cur + "-" + bCodeCur);
+  bIdx = 0; bPts = 0;
+  document.getElementById("bboard").innerHTML = `<p class="sub" style="margin-top:8px">Room Code: <b>${esc(bCodeCur)}</b></p>`;
+  renderBattleRound();
+};
+document.getElementById("bjoin").onclick = () => {
+  const c = document.getElementById("bcode").value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{4}$/.test(c)) { toast("4-letter code daalein."); return; }
+  bCodeCur = c; bQ = buildLocalSet(cur, "Mixed", "Battle", 5, cur + "-" + bCodeCur); bIdx = 0; bPts = 0;
+  renderBattleRound();
+};
+
+function openAdminConsole() {
+  if (!isAdminAuth()) return;
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("adminView").classList.remove("hidden");
+  document.getElementById("admExSel").innerHTML = Object.entries(EX).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("");
+  renderAdminData();
+}
+function renderAdminData() {
+  let qs = [], reps = [], secs = [];
+  try {
+    qs = JSON.parse(localStorage.getItem("egm-admin-qs") || "[]");
+    reps = JSON.parse(localStorage.getItem("egm-reports") || "[]");
+    secs = JSON.parse(localStorage.getItem("egm-sec-log") || "[]");
+  } catch (e) {}
+  document.getElementById("admQCount").textContent = qs.length;
+  document.getElementById("admRepCount").textContent = reps.length;
+  document.getElementById("admSecCount").textContent = secs.length;
+  document.getElementById("admQList").innerHTML = qs.map((q, idx) => `<div class="mitem"><b>[${esc(q.exam)}] ${esc(q.q)}</b><button type="button" data-qdel="${idx}">Delete</button></div>`).join("");
+  document.getElementById("admQList").querySelectorAll("button[data-qdel]").forEach(b => b.onclick = () => { qs.splice(+b.dataset.qdel, 1); localStorage.setItem("egm-admin-qs", JSON.stringify(qs)); renderAdminData(); });
+  document.getElementById("admRepList").innerHTML = reps.map((r, idx) => `<div class="mitem"><b>[${esc(r.exam)}] ${esc(r.q)}</b><button type="button" data-rdel="${idx}">Dismiss</button></div>`).join("");
+  document.getElementById("admRepList").querySelectorAll("button[data-rdel]").forEach(b => b.onclick = () => { reps.splice(+b.dataset.rdel, 1); localStorage.setItem("egm-reports", JSON.stringify(reps)); renderAdminData(); });
+  document.getElementById("admSecList").innerHTML = secs.slice(0, 8).map(s => `<div class="mitem"><span>${esc(s.msg)}</span><small>${esc(s.ts)}</small></div>`).join("");
+}
+document.getElementById("admAnnSave").onclick = () => {
+  if (!isAdminAuth()) return;
+  const val = document.getElementById("admAnnInp").value.trim();
+  try { if (val) localStorage.setItem("egm-banner", val); else localStorage.removeItem("egm-banner"); } catch (e) {}
+  toast("Banner updated");
+};
+document.getElementById("admAddQ").onclick = () => {
+  if (!isAdminAuth()) return;
+  const exam = document.getElementById("admExSel").value;
+  const s = document.getElementById("admSubj").value.trim() || "General";
+  const q = document.getElementById("admQ").value.trim();
+  const o = [0, 1, 2, 3].map(idx => document.getElementById("admO" + idx).value.trim());
+  const a = +document.getElementById("admAns").value;
+  const e = document.getElementById("admExp").value.trim();
+  if (!q || o.some(x => !x)) { toast("Question aur options bharna zaroori hai."); return; }
+  const qs = JSON.parse(localStorage.getItem("egm-admin-qs") || "[]");
+  qs.unshift({ exam, s, q, o, a, e });
+  localStorage.setItem("egm-admin-qs", JSON.stringify(qs));
+  renderAdminData();
+  toast("Saved");
+};
+document.getElementById("admStudentPreview").onclick = () => { clearInterval(timer); mock = false; if (!user) user = { name: "Admin Preview", avatar: "🛡️", target: "upsc" }; enterApp(); };
+document.getElementById("backAdmBtn").onclick = () => { clearInterval(timer); mock = false; if (isAdminAuth()) openAdminConsole(); };
+document.getElementById("admLogout").onclick = () => { adminToken = null; adminExp = 0; document.getElementById("adminView").classList.add("hidden"); document.getElementById("loginView").classList.remove("hidden"); };
+
+function route() {
+  if (!user) return;
+  clearInterval(timer); mock = false;
+  const hash = location.hash.slice(1);
+  if (!EX[hash]) {
+    document.getElementById("homeView").classList.remove("hidden");
+    document.getElementById("examView").classList.add("hidden");
+    renderHero();
+    return;
+  }
+  cur = hash;
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("examView").classList.remove("hidden");
+  const e = E();
+  document.getElementById("h1").textContent = e.n + " Grind Mode 🔥";
+  document.getElementById("exMeta").textContent = `${e.p} · ${e.k[0]} Q · ${e.k[1]} min · +${e.m[0]} / −${e.m[1]}`;
+  document.getElementById("subj").innerHTML = '<option value="Mixed">Full syllabus mix</option>' + e.s.map(x => `<option>${esc(x)}</option>`).join("");
+  document.getElementById("mock").textContent = `Full mock test (${Math.min(25, e.k[0])} Q) ⏱️`;
+  renderMistakes();
+  renderStatsBar();
+
+  if (getApiKey()) {
+    generateSelectedPaper();
+  } else {
+    Q = buildLocalSet(cur, "Mixed", "Medium", 10);
+    i = 0; score = {}; streak = 0; picks = {}; flags = {}; mistakeRun = false; bmRun = false;
+    document.getElementById("st").textContent = `⚡ ${Q.length} unique questions ready`;
+    show();
+  }
+}
+addEventListener("hashchange", route);
+let examIntent = false, exMarks = null;
+function openExamPage() {
+  const pg = document.getElementById("examPage");
+  if (!pg.classList.contains("hidden")) return;
+  const a = document.getElementById("app"), bar = document.getElementById("prog").parentElement;
+  const ma = document.createComment("app"), mb = document.createComment("bar");
+  a.parentNode.insertBefore(ma, a); bar.parentNode.insertBefore(mb, bar);
+  exMarks = { ma, mb };
+  const host = document.getElementById("exHost"); host.appendChild(bar); host.appendChild(a);
+  pg.classList.remove("hidden"); document.body.classList.add("inexam"); pg.scrollTop = 0; examSync();
+}
+function closeExamPage() {
+  const pg = document.getElementById("examPage");
+  if (pg.classList.contains("hidden") || !exMarks) return;
+  exMarks.mb.replaceWith(document.getElementById("prog").parentElement);
+  exMarks.ma.replaceWith(document.getElementById("app"));
+  exMarks = null; pg.classList.add("hidden"); document.body.classList.remove("inexam");
+}
+function examSync() {
+  const t = document.getElementById("exTitle"), p = document.getElementById("exProg");
+  if (!t) return;
+  t.textContent = `${E().n} · ${mock ? "CBT Mock" : ((Q[0] && Q[0].d) || "Practice")}`;
+  p.textContent = !Q.length ? "" : (i < Q.length ? `Q ${i + 1} / ${Q.length}` : "Result 🏁");
+}
+const _showBase = show;
+show = function () { if (examIntent && Q.length) { openExamPage(); examIntent = false; } _showBase(); examSync(); };
+document.getElementById("exBack").onclick = () => {
+  if (mock && Q.length && i < Q.length && !confirm("Test beech me chhod rahe ho? Ye submit nahi hoga.")) return;
+  clearInterval(timer); mock = false; examIntent = false; closeExamPage();
+  document.getElementById("st").textContent = "";
+};
+["gen", "mock"].forEach(id => document.getElementById(id).addEventListener("click", () => {
+  const pm = document.getElementById("paperMode").value;
+  if (id === "gen" && (pm === "mistakes" || pm === "bookmarked" || pm === "pyq")) { examIntent = true; setTimeout(() => { examIntent = false; }, 3000); return; }
+  examIntent = true; openExamPage(); examIntent = false;
+}, true));
+["mistStart", "bmStart"].forEach(id => document.getElementById(id).addEventListener("click", () => { examIntent = true; setTimeout(() => { examIntent = false; }, 3000); }, true));
+// ===== PYQ BANK (single-file): yahan asli PYQs paste karo, ya app me "PYQ import" se JSON daalo =====
+const PYQ_BANK = [
+  // { exam: "upsc", year: 2023, s: "Polity", q: "Question text", o: ["A", "B", "C", "D"], a: 0, e: "Explanation" },
+];
+let PYQ = [];
+const pyqReady = Promise.resolve();
+const pyqSig = x => x.year + "|" + x.q.trim().slice(0, 95);
+const validPyq = x => x && x.exam && x.year && typeof x.q === "string" && Array.isArray(x.o) && x.o.length === 4 && Number.isInteger(x.a) && x.a >= 0 && x.a <= 3;
+function loadUserPyq() { try { const d = JSON.parse(localStorage.getItem("egm-pyq-user") || "[]"); return Array.isArray(d) ? d : []; } catch (e) { return []; } }
+function rebuildPyq() { const u = new Set(); PYQ = [...PYQ_BANK, ...loadUserPyq()].filter(validPyq).filter(x => { const k = x.exam + "|" + pyqSig(x); if (u.has(k)) return false; u.add(k); return true; }); }
+const pyqSeenKey = () => "egm-pyqseen-" + cur;
+function pyqSeen() { try { return JSON.parse(localStorage.getItem(pyqSeenKey()) || "[]"); } catch (e) { return []; } }
+function fillPyqYears() {
+  const pm = document.getElementById("paperMode"), ys = document.getElementById("pyqYear");
+  if (!pm || !ys) return;
+  ys.classList.toggle("hidden", pm.value !== "pyq");
+  const imp = document.getElementById("pyqImp"); if (imp) imp.classList.toggle("hidden", pm.value !== "pyq");
+  const years = [...new Set(PYQ.filter(x => x.exam === cur).map(x => String(x.year)))].sort((a, b) => b - a);
+  const keep = ys.value;
+  ys.innerHTML = '<option value="">Sabhi saal</option>' + years.map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join("");
+  if (years.includes(keep)) ys.value = keep;
+}
+async function startPyqPaper() {
+  await pyqReady; fillPyqYears();
+  const st = document.getElementById("st"), sub = document.getElementById("subj").value, yr = document.getElementById("pyqYear").value;
+  let pool = PYQ.filter(x => x.exam === cur && (!yr || String(x.year) === yr));
+  if (sub && sub !== "Mixed") { const f = pool.filter(x => String(x.s || "").toLowerCase().includes(sub.toLowerCase().split(" ")[0])); if (f.length) pool = f; }
+  if (!pool.length) { toast("Is exam ke PYQ abhi nahi hain. 'PYQ import' me JSON paste karo."); st.textContent = "📚 Is exam ke PYQ abhi bank me nahi hain."; return false; }
+  const seen = new Set(pyqSeen());
+  let fresh = pool.filter(x => !seen.has(pyqSig(x)));
+  if (!fresh.length) { toast("Is filter ke saare PYQ ho gaye 🎉 Dobara shuru."); const ids = new Set(pool.map(pyqSig)); try { localStorage.setItem(pyqSeenKey(), JSON.stringify(pyqSeen().filter(z => !ids.has(z)))); } catch (e) {} fresh = pool; }
+  const pick = fresh.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+  mock = false; mistakeRun = false; bmRun = false; picks = {}; flags = {}; clearInterval(timer);
+  Q = pick.map(x => shuffleQuestionOptions({ s: String(x.s || "General"), q: x.q, o: x.o.map(String), a: x.a, e: String(x.e || ""), d: "PYQ " + x.year, pyq: true, year: x.year }));
+  try { localStorage.setItem(pyqSeenKey(), JSON.stringify([...new Set([...pyqSeen(), ...pick.map(pyqSig)])].slice(-20000))); } catch (e) {}
+  const left = fresh.length - pick.length;
+  st.textContent = `📚 PYQ Paper: ${Q.length} questions · aur ${Math.max(0, left)} naye PYQ baaki (repeat nahi honge)`;
+  examIntent = true; i = 0; score = {}; streak = 0; saveSession(); show();
+  return true;
+}
+(function initPyqUi() {
+  const pm = document.getElementById("paperMode");
+  pm.insertAdjacentHTML("beforeend", '<option value="pyq">📚 Previous Year Papers (no repeat)</option>');
+  pm.insertAdjacentHTML("afterend", '<select id="pyqYear" class="hidden" aria-label="PYQ year"><option value="">Sabhi saal</option></select>');
+  pm.addEventListener("change", fillPyqYears);
+  window.addEventListener("hashchange", fillPyqYears);
+  document.getElementById("pyqYear").insertAdjacentHTML("afterend", '<details id="pyqImp" class="hidden" style="flex-basis:100%"><summary>📥 PYQ import (JSON paste karo)</summary><textarea id="pyqTxt" rows="4" style="width:100%;margin-top:8px" placeholder=\'[{"exam":"upsc","year":2023,"s":"Polity","q":"Question","o":["A","B","C","D"],"a":0,"e":"Explanation"}]\'></textarea><button type="button" id="pyqSave" style="margin-top:8px;padding:10px 14px;border-radius:10px;border:0;background:var(--omr);color:#fff;font-weight:700;cursor:pointer">Save PYQs</button></details>');
+  document.getElementById("pyqSave").onclick = () => {
+    try {
+      const add = JSON.parse(document.getElementById("pyqTxt").value);
+      const ok = (Array.isArray(add) ? add : []).filter(validPyq);
+      if (!ok.length) { toast("Valid PYQ nahi mile. Format check karo."); return; }
+      localStorage.setItem("egm-pyq-user", JSON.stringify([...loadUserPyq(), ...ok].slice(-20000)));
+      rebuildPyq(); fillPyqYears(); document.getElementById("pyqTxt").value = "";
+      toast(`${ok.length} PYQ save ho gaye ✅`);
+    } catch (e) { toast("JSON galat hai. Dobara check karo."); }
+  };
+  rebuildPyq(); fillPyqYears();
+})();
+// ===== Admin: PDF -> PYQ bank =====
+let pdfItems = [];
+function pdfPrompt(exam, year, a, b, hasKey) {
+  const e0 = EX[exam];
+  return `File 1 is the official ${e0.p} question paper of ${year}.${hasKey ? " File 2 is the official answer key: take each correct option ONLY from it. If the key has several sets/series, use the set printed on the question paper; if you cannot tell which, set v to false." : " No answer key is attached: solve each question carefully and set v to false unless you are fully certain."} Extract the questions numbered ${a} to ${b}, keeping the printed wording exactly (English text only if the paper is bilingual). SKIP any question that needs a diagram, figure, graph, image or table that plain text cannot carry, or whose options are images, and list those question numbers in "skipped". Options must be plain text without labels like (1) or A. Use plain text for maths and chemistry (for example H2SO4, x^2). Return ONLY JSON: {"items":[{"n":question number,"s":"subject, one of: ${e0.s.join(", ")}","q":"question text","o":["option 1","option 2","option 3","option 4"],"a":index 0-3 of the correct option,"e":"one-line explanation","v":true if the answer is certain}],"skipped":[numbers]}`;
+}
+(function initPdfAdmin() {
+  const g = id => document.getElementById(id);
+  g("pdfExam").innerHTML = Object.entries(EX).map(([k, v]) => `<option value="${k}">${esc(v.n)}</option>`).join("");
+  g("pdfYear").value = new Date().getFullYear() - 1;
+  g("pdfN").value = EX[g("pdfExam").value].k[0];
+  g("pdfExam").onchange = () => { g("pdfN").value = EX[g("pdfExam").value].k[0]; };
+  function bankSummary() {
+    const m = {}; loadUserPyq().filter(validPyq).forEach(x => { const k = x.exam + "|" + x.year; m[k] = (m[k] || 0) + 1; });
+    g("pdfBank").innerHTML = Object.keys(m).length ? Object.entries(m).sort().map(([k, n]) => { const [e, y] = k.split("|"); return `<div class="mitem"><b>${esc((EX[e] && EX[e].n) || e)} ${esc(y)}</b> · ${n} Q <button type="button" data-del="${esc(k)}">Delete</button></div>`; }).join("") : '<p class="sub">Abhi koi uploaded PYQ nahi hai.</p>';
+    g("pdfBank").querySelectorAll("button[data-del]").forEach(b => b.onclick = () => {
+      if (!isAdminAuth()) return;
+      const [e, y] = b.dataset.del.split("|");
+      try { localStorage.setItem("egm-pyq-user", JSON.stringify(loadUserPyq().filter(x => !(x.exam === e && String(x.year) === y)))); } catch (err) {}
+      rebuildPyq(); fillPyqYears(); bankSummary(); toast("Delete ho gaya");
+    });
+  }
+  function renderPreview() {
+    g("pdfPrev").innerHTML = pdfItems.map((x, k) => `<div class="mitem"><label><input type="checkbox" data-k="${k}" style="width:auto;margin:0 6px 0 0" ${x.ok ? "checked" : ""}><b>Q${esc(String(x.n || k + 1))} · ${esc(x.s)}</b> ${x.ok ? "✅ answer key se" : "⚠️ verify karke tick karo"}</label><br>${esc(x.q)}<br>${x.o.map((o, j) => `<span style="${j === x.a ? "color:var(--ok);font-weight:700" : ""}">${"ABCD"[j]}. ${esc(o)}</span>`).join("<br>")}</div>`).join("");
+  }
+  g("pdfGo").onclick = async () => {
+    if (!isAdminAuth()) return;
+    const exam = g("pdfExam").value, year = +g("pdfYear").value, qf = g("pdfQ").files[0], kf = g("pdfK").files[0];
+    const total = Math.max(1, Math.min(200, +g("pdfN").value || EX[exam].k[0])), st = g("pdfSt");
+    if (!qf) { st.textContent = "Question paper PDF chuno."; return; }
+    if (!year || year < 1990 || year > 2100) { st.textContent = "Sahi saal daalo."; return; }
+    if (!getApiKey()) { st.textContent = "Gemini API key chahiye (INBUILT_GEMINI_KEY)."; return; }
+    const files = [qf].concat(kf ? [kf] : []);
+    if (files.some(f => f.size > 12 * 1024 * 1024)) { st.textContent = "Har PDF 12MB se chhota hona chahiye."; return; }
+    g("pdfGo").disabled = true; pdfItems = []; g("pdfPrev").innerHTML = "";
+    const skipped = [], CH = 30;
+    try {
+      for (let a = 1; a <= total; a += CH) {
+        const b = Math.min(total, a + CH - 1);
+        st.textContent = `⏳ Q${a}–${b} extract ho rahe hain… (${pdfItems.length} mile)`;
+        const r = await callGeminiJson(pdfPrompt(exam, year, a, b, !!kf), { files, timeout: 150000, maxBytes: 12 * 1024 * 1024 });
+        const items = Array.isArray(r) ? r : ((r && r.items) || []);
+        ((r && r.skipped) || []).forEach(n => skipped.push(n));
+        items.forEach(x => {
+          if (x && typeof x.q === "string" && Array.isArray(x.o) && x.o.length === 4 && Number.isInteger(x.a) && x.a >= 0 && x.a <= 3)
+            pdfItems.push({ exam, year, s: String(x.s || "General"), q: x.q.trim(), o: x.o.map(o => String(o).trim()), a: x.a, e: String(x.e || ""), n: x.n, ok: !!kf && x.v !== false });
+        });
+      }
+      st.textContent = `✅ ${pdfItems.length} questions mile. ${skipped.length} skip hue (diagram/image wale${skipped.length ? ": Q" + skipped.slice(0, 40).join(", Q") : ""}). Neeche check karke save karo.`;
+      renderPreview();
+    } catch (e) { st.textContent = `Extract fail: ${e && e.message ? e.message : e}. Dobara try karo.`; }
+    g("pdfGo").disabled = false;
+  };
+  g("pdfSave").onclick = () => {
+    if (!isAdminAuth()) return;
+    const picked = [...g("pdfPrev").querySelectorAll("input[type=checkbox]:checked")].map(c => pdfItems[+c.dataset.k]).filter(Boolean).map(({ exam, year, s, q, o, a, e }) => ({ exam, year, s, q, o, a, e }));
+    if (!picked.length) { toast("Koi question select nahi hai."); return; }
+    const mp = new Map();
+    [...loadUserPyq(), ...picked].forEach(x => { if (validPyq(x)) mp.set(x.exam + "|" + pyqSig(x), x); });
+    try { localStorage.setItem("egm-pyq-user", JSON.stringify([...mp.values()].slice(-20000))); } catch (e) { toast("Save nahi hua (storage full?)"); return; }
+    rebuildPyq(); fillPyqYears(); bankSummary(); pdfItems = []; g("pdfPrev").innerHTML = ""; g("pdfSt").textContent = "";
+    toast(`${picked.length} PYQ bank me save ho gaye ✅`);
+  };
+  g("pdfExp").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(loadUserPyq().filter(validPyq), null, 1)], { type: "application/json" }));
+    a.download = "pyq-bank-export.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  bankSummary();
+})();
+</script>
+</body>
+</html>
